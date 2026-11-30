@@ -43,7 +43,7 @@ $(addsuffix /manifest-minimal.json,$(ALL_TOOLS)):$(TOOLS_DIR)/%/manifest-minimal
 		'.tools[0].sources = [ { "registry": $$reg1, "repository": $$repo1 } ]' \
 	| jq \
 		--compact-output \
-		'del(.tools[0].renovate)' \
+		'.tools[0].renovate.datasource as $$ds| del(.tools[0].renovate) | .tools[0].renovate.datasource = $$ds' \
 	>$(TOOLS_DIR)/$*/manifest-minimal.json
 
 $(addsuffix /history.json,$(ALL_TOOLS)):$(TOOLS_DIR)/%/history.json: \
