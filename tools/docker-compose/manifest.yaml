@@ -20,7 +20,6 @@ tags:
 check: ${binary} version --short
 runtime_dependencies:
 - docker
-- docker-compose-switch
 platforms:
 - linux/amd64
 - linux/arm64

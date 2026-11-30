@@ -27,3 +27,5 @@ renovate:
   extractVersion: ^v(?<version>.+)$
 conflicts_with:
 - docker-compose-v1
+lifecycle:
+  removed_with_reason: Docker Compose v1 was removed

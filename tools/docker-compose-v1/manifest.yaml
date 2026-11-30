@@ -26,3 +26,5 @@ renovate:
 binary: docker-compose
 conflicts_with:
 - docker-compose-switch
+lifecycle:
+  removed_with_reason: Transition to Docker Compose v2
