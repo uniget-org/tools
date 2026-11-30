@@ -41,9 +41,6 @@ $(addsuffix /manifest-minimal.json,$(ALL_TOOLS)):$(TOOLS_DIR)/%/manifest-minimal
 		--arg reg1 "$(REGISTRY)" --arg repo1 "$(REPOSITORY_PREFIX)$*" \
 		--arg reg2 "$(REGISTRY2)" --arg repo2 "$(REPOSITORY_PREFIX2)$*" \
 		'.tools[0].sources = [ { "registry": $$reg1, "repository": $$repo1 } ]' \
-	| jq \
-		--compact-output \
-		'.tools[0].renovate.datasource as $$ds| del(.tools[0].renovate) | .tools[0].renovate.datasource = $$ds' \
 	>$(TOOLS_DIR)/$*/manifest-minimal.json
 
 $(addsuffix /history.json,$(ALL_TOOLS)):$(TOOLS_DIR)/%/history.json: \
