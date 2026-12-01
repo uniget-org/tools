@@ -12,6 +12,8 @@ tags:
 - category/monitoring
 - lang/go
 - type/tui
+- observability/logs
+- o11y
 check: ${binary} version
 platforms:
 - linux/amd64
