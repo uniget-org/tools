@@ -12,6 +12,7 @@ tags:
 - category/terminal
 - lang/rust
 - type/cli
+- browser
 check: cut -d'v' -f2 "${target}/libexec/terminal-browser/VERSION"
 platforms:
 - linux/amd64
