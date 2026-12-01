@@ -12,6 +12,8 @@ tags:
 - category/development
 - lang/python
 - type/tui
+- testing
+- api
 check: "" # No version parameter
 build_dependencies:
 - python-3.12

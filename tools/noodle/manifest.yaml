@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
 $schema: https://tools.uniget.dev/schema.yaml
 name: noodle
-description: A REST Client where the Repository is the Workspace
+description: REST Client where the repository is the workspace
 license:
   name: Apache License 2.0
   link: https://github.com/noodle-rest/noodle/blob/main/LICENSE
@@ -13,6 +13,8 @@ tags:
 - type/tui
 - lang/typescript
 - terminal
+- testing
+- api
 check: ${binary} --version
 platforms:
 - linux/amd64
