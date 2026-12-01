@@ -24,3 +24,4 @@ platforms:
 renovate:
   datasource: github-releases
   package: jjyr/canban
+  versioning: loose
