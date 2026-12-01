@@ -13,6 +13,7 @@ tags:
 - type/tui
 - lang/rust
 - terminal
+- ide
 check: ${binary} --version | cut -d' ' -f2
 platforms:
 - linux/amd64
