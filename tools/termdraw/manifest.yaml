@@ -12,8 +12,6 @@ tags:
 - category/development
 - type/tui
 - lang/typescript
-- ai
-- agent
 - terminal
 check: ${binary} --version
 build_dependencies:
