@@ -9,10 +9,12 @@ homepage: https://github.com/valorisa/ShellFromBrowser
 repository: https://github.com/valorisa/ShellFromBrowser
 version: "0.6.0"
 tags:
-- category/terminal
+- category/operations
 - lang/go
 - type/server
-check: ${binary} --version | grep -oP '\d+\.\d+\.\d+'
+- terminal
+- shell
+check: ${binary} --version | cut -d' ' -f2
 build_dependencies:
 - go
 platforms:
