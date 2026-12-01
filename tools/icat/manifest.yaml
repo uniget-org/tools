@@ -12,7 +12,9 @@ tags:
 - category/terminal
 - lang/go
 - type/cli
-check: ""
+- image
+- viewer
+check: "" # No version parameter
 build_dependencies:
 - go
 platforms:
