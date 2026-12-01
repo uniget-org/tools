@@ -20,3 +20,8 @@ tar --file="${uniget_cache_download}/${filename}" --list
 tar --file="${uniget_cache_download}/${filename}" --extract --gzip --directory="${prefix}/bin" --strip-components=1 --no-same-owner \
     "evp-${version}-${arch}-unknown-linux-musl/evp"
 EOF
+RUN <<EOF
+"${prefix}/bin/evp" completion bash >"${prefix}/share/bash-completion/completions/evp"
+"${prefix}/bin/evp" completion fish >"${prefix}/share/fish/vendor_completions.d/evp.fish"
+"${prefix}/bin/evp" completion zsh >"${prefix}/share/zsh/vendor-completions/_evp"
+EOF
