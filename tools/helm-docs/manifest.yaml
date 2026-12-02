@@ -7,7 +7,7 @@ license:
   link: https://github.com/norwoodj/helm-docs/blob/master/LICENSE
 homepage: https://github.com/norwoodj/helm-docs
 repository: https://github.com/norwoodj/helm-docs
-version: "1.14.2"
+version: "1.15.1"
 tags:
 - category/operations
 - lang/go
