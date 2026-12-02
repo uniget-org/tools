@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: agent-desktop
+description: Computer use CLI for AI agents that reads the OS accessibility tree of desktop apps
+license:
+  name: Apache License 2.0
+  link: https://github.com/vercel-labs/agent-desktop/blob/main/LICENSE
+homepage: https://agent-browser.dev/desktop
+repository: https://github.com/vercel-labs/agent-desktop
+version: "1.4.0"
+tags:
+- category/development
+- lang/rust
+- type/cli
+- ai
+- agent
+- mcp
+- org/vercel
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: vercel-labs/agent-desktop
+  extractVersion: ^v(?<version>.+)$
