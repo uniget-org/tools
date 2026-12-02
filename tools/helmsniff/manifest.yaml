@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: helmsniff
+description: Scans rendered Kubernetes/Helm manifests and produces a CSV & JSON report of security misconfigurations
+license:
+  name: MIT License
+  link: https://github.com/VahidR/helmsniff/blob/main/LICENSE
+homepage: https://github.com/VahidR/helmsniff
+repository: https://github.com/VahidR/helmsniff
+version: "1.0.0"
+tags:
+- category/security
+- kubernetes
+- helm
+- lang/go
+- type/cli
+- format/csv
+- format/json
+check: "" # No version flag
+platforms:
+- linux/amd64
+renovate:
+  datasource: github-releases
+  package: VahidR/helmsniff
+  extractVersion: ^v(?<version>.+)$
