@@ -1,0 +1,21 @@
+#syntax=docker/dockerfile
+
+FROM ghcr.io/uniget-org/tools/rust:latest AS rust
+
+FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
+    /etc/profile.d/ \
+    /etc/profile.d/
+SHELL [ "bash", "-clo", "errexit" ]
+ARG name
+ARG version
+COPY --link --from=rust / /usr/local/
+WORKDIR /tmp/github.com/mschwarzl/flawrence
+RUN <<EOF
+check-clone "https://github.com/mschwarzl/flawrence" "v${version}"
+git clone -q --config advice.detachedHead=false --depth 1 --branch "v${version}" https://github.com/mschwarzl/flawrence .
+cargo build --release --target "${arch}-unknown-linux-gnu"
+cp "target/${arch}-unknown-linux-gnu/release/flawrence-runner" "${prefix}/bin/"
+cp "target/${arch}-unknown-linux-gnu/release/flawrence-index" "${prefix}/bin/"
+cp "target/${arch}-unknown-linux-gnu/release/flawrence-web" "${prefix}/bin/"
+EOF
