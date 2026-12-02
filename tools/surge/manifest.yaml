@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: surge
+description: Blazing fast TUI download manager for power users
+license:
+  name: MIT License
+  link: https://github.com/SurgeDM/Surge/blob/main/LICENSE
+homepage: https://surgedm.github.io
+repository: https://github.com/SurgeDM/Surge
+version: "0.13.0"
+tags:
+- category/terminal
+- network
+- tui
+- type/tui
+- http
+- lang/go
+check: ${binary} --version | cut -d' ' -f2 | tr -d v
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: SurgeDM/Surge
+  extractVersion: ^v(?<version>.+)$
