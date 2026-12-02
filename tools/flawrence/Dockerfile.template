@@ -2,7 +2,7 @@
 
 FROM ghcr.io/uniget-org/tools/rust:latest AS rust
 
-FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+FROM registry.gitlab.com/uniget-org/images/build-essential:26.04 AS prepare
 COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
     /etc/profile.d/ \
     /etc/profile.d/
@@ -14,6 +14,8 @@ WORKDIR /tmp/github.com/mschwarzl/flawrence
 RUN <<EOF
 check-clone "https://github.com/mschwarzl/flawrence" "v${version}"
 git clone -q --config advice.detachedHead=false --depth 1 --branch "v${version}" https://github.com/mschwarzl/flawrence .
+export CARGO_HOME=/usr/local/cargo
+export RUSTUP_HOME=/usr/local/rustup
 cargo build --release --target "${arch}-unknown-linux-gnu"
 cp "target/${arch}-unknown-linux-gnu/release/flawrence-runner" "${prefix}/bin/"
 cp "target/${arch}-unknown-linux-gnu/release/flawrence-index" "${prefix}/bin/"
