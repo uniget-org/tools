@@ -9,6 +9,12 @@ COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
 SHELL [ "bash", "-clo", "errexit" ]
 ARG name
 ARG version
+RUN <<EOF
+apt-get update
+apt-get install -y --no-install-recommends \
+    libssl-dev \
+    pkg-config
+EOF
 COPY --link --from=rust / /usr/local/
 WORKDIR /tmp/github.com/mschwarzl/flawrence
 RUN <<EOF
