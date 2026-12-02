@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: box-strands
+description: Runs AI agents in a sandbox restricting what they can execute, read, write, and reach on the network
+license:
+  name: Apache License 2.0
+  link: https://github.com/strands-agents/box/blob/main/LICENSE
+homepage: https://strandsagents.com/box
+repository: https://github.com/strands-agents/box
+version: "0.3.3"
+tags:
+- category/security
+- ai
+- agent
+- coding
+- lang/rust
+- type/cli
+binary: box
+conflicts_with:
+- box
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: strands-agents/box
+  extractVersion: ^v(?<version>.+)$
