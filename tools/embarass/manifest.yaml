@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: embarass
+description: Wraps commands to test their TLS trust against forged certificates from the recovered eMudhra intermediate CA keys
+license:
+  name: GNU General Public License v3.0
+  link: https://github.com/boostsecurityio/emBarrass/blob/main/LICENSE
+homepage: https://github.com/boostsecurityio/emBarrass
+repository: https://github.com/boostsecurityio/emBarrass
+version: "0bcb03493fde26d4249dc8e5e9eb0c5eabe71af5"
+tags:
+- category/security
+- lang/go
+- type/cli
+- certificate
+- security
+- supply-chain
+- tls
+check: "" # No releases
+build_dependencies:
+- go
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: git-refs
+  package: https://github.com/boostsecurityio/emBarrass
+  ref: main
