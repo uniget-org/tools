@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: oha
+description: HTTP load generator, inspired by rakyll/hey, with TUI animation
+license:
+  name: MIT License
+  link: https://github.com/hatoo/oha/blob/master/LICENSE
+homepage: https://github.com/hatoo/oha
+repository: https://github.com/hatoo/oha
+version: "1.17.0"
+tags:
+- category/operations
+- lang/rust
+- type/cli
+- benchmarking
+- http
+- load-testing
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: hatoo/oha
+  extractVersion: ^v(?<version>.+)$
