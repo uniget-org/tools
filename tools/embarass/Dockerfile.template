@@ -1,0 +1,18 @@
+#syntax=docker/dockerfile
+
+FROM ghcr.io/uniget-org/tools/go:latest AS go
+
+FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
+    /etc/profile.d/ \
+    /etc/profile.d/
+SHELL [ "bash", "-clo", "errexit" ]
+COPY --link --from=go / /usr/local/
+WORKDIR /tmp/github.com/boostsecurityio/emBarrass
+ARG name
+ARG version
+RUN --mount=type=cache,target=/root/go/pkg/mod <<EOF
+git clone -q --config advice.detachedHead=false https://github.com/boostsecurityio/emBarrass .
+git checkout -q "${version}"
+go build -o "${prefix}/bin/embarass" ./cmd/embarass
+EOF
