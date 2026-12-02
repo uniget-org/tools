@@ -23,4 +23,4 @@ platforms:
 renovate:
   datasource: github-tags
   package: dolmen-go/kittyimg
-  extractVersion: ^v(?<version>(?!.*-rc).+)$
+  extractVersion: ^v(?<version>\d+\.\d+\.\d+)$
