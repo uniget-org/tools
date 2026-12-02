@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: crsync
+description: Syncs custom resources from many workload clusters into one central cluster and copies their status back
+license:
+  name: Apache License 2.0
+  link: https://github.com/r0bnet/crsync/blob/main/LICENSE
+homepage: https://github.com/r0bnet/crsync
+repository: https://github.com/r0bnet/crsync
+version: "cb03a5598b1bfdfe135d359ac0faf8b1b19301c2"
+tags:
+- kubernetes
+- gitops
+- lang/go
+- type/daemon
+check: "" # No releases
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: git-refs
+  package: https://github.com/r0bnet/crsync
+  ref: main
