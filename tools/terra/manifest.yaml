@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: terra
+description: Portable minimal MicroVM sandbox for agents and development tools by Terrarium
+license:
+  name: Apache License 2.0
+  link: https://github.com/terrarium-sh/terrarium/blob/main/LICENSE
+homepage: https://terrarium.sh/
+repository: https://github.com/terrarium-sh/terrarium
+version: "0.7.3-beta"
+tags:
+- category/security
+- ai
+- agent
+- vm
+- lang/rust
+- type/cli
+check: ${binary} --version | cut -d' ' -f2 | cut -d'+' -f1
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: terrarium-sh/terrarium
+  extractVersion: ^v(?<version>.+)$
