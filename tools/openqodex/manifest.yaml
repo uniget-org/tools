@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: openqodex
+description: Separate AI code reviewer checks every change your coding agents write before you push
+license:
+  name: Apache License 2.0
+  link: https://github.com/openqodex/openqodex/blob/main/LICENSE
+homepage: https://openqodex.com
+repository: https://github.com/openqodex/openqodex
+version: "0.27.0"
+tags:
+- ai
+- agent
+- coding
+- quality
+- category/development
+- lang/typescript
+- type/cli
+check: ${binary} --version
+build_dependencies:
+- node-lts
+- npm
+runtime_dependencies:
+- node-lts
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: npm
+  package: openqodex
