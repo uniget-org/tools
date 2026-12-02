@@ -15,7 +15,7 @@ tags:
 - tui
 - type/tui
 - lang/go
-check: ${binary} --version | grep -oP 'Current: v\K[\d.]+'
+check: "${binary} --version | grep -oP 'Current: v\K[\d.]+'"
 platforms:
 - linux/amd64
 - linux/arm64
