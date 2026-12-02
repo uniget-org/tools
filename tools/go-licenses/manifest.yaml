@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: go-licenses
+description: Reports on the licenses used by a Go package and its dependencies, with versioned external URLs
+license:
+  name: Apache License 2.0
+  link: https://github.com/google/go-licenses/blob/master/LICENSE
+homepage: https://github.com/google/go-licenses
+repository: https://github.com/google/go-licenses
+version: "2.0.1"
+tags:
+- category/development
+- lang/go
+- type/cli
+- dependency
+check: "" # No version output
+build_dependencies:
+- go
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: google/go-licenses
+  extractVersion: ^v(?<version>.+)$
