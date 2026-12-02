@@ -178,7 +178,7 @@ Use when releases are `.zip` files.
 
 ### D. Architecture mapping
 
-`${arch}` contains `amd64` or `arm64`, while `${alt_arch}` contains `x86_64` or `aarch64`.
+`${alt_arch}` contains `amd64` or `arm64`, while `${arch}` contains `x86_64` or `aarch64`.
 
 **Do not write a `case` block by default.** Try plain interpolation first. A repeated pattern in review of new tools was deleting redundant `case` blocks (`tuicr`, `tailcat`, `fx-vercel`, `kern`, `herdr`, `clawk`, `zerostack`, `md2pdf`), usually because the case produced a string identical to `${arch}`. Reach for a `case` block only when upstream naming genuinely differs from both variables, e.g. `gokr-rsync` which ships `rsync_Linux_x86_64.tar.gz` and `rsync_Linux_arm64.tar.gz` (a hybrid of both conventions).
 
