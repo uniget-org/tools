@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: dclint
+description: Command-line tool for validating and enforcing best practices in Docker Compose files
+license:
+  name: MIT License
+  link: https://github.com/zavoloklom/docker-compose-linter/blob/main/LICENSE
+homepage: https://github.com/zavoloklom/docker-compose-linter
+repository: https://github.com/zavoloklom/docker-compose-linter
+version: "3.1.0"
+tags:
+- category/development
+- lang/typescript
+- type/cli
+- container/compose
+- docker
+- lint
+check: ${binary} --version
+build_dependencies:
+- node-lts
+- npm
+runtime_dependencies:
+- node-lts
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: npm
+  package: dclint
