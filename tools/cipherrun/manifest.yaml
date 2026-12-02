@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: cipherrun
+description: Fast, modular, and scalable TLS/SSL security scanner
+license:
+  name: GPL-3.0-or-later
+  link: https://github.com/seifreed/CipherRun/blob/main/LICENSE
+homepage: https://github.com/seifreed/CipherRun
+repository: https://github.com/seifreed/CipherRun
+version: "0.4.0"
+tags:
+- category/security
+- tls
+- ssl
+- scan
+- lang/rust
+- type/cli
+check: ${binary} --version | grep -oP 'v\K\d+\.\d+\.\d+'
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: seifreed/CipherRun
+  extractVersion: ^v(?<version>.+)$
