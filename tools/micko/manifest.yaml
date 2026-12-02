@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: micko
+description: TUI for Argo Workflows inspired by k9s
+license:
+  name: GNU General Public License v3.0
+  link: https://github.com/ficaa1/micko/blob/main/LICENSE
+homepage: http://www.filipbiljic.com/micko/
+repository: https://github.com/ficaa1/micko
+version: "0.9.1"
+tags:
+- category/operations
+- lang/go
+- type/tui
+- argocd
+- kubernetes
+- terminal
+- tui
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: ficaa1/micko
+  extractVersion: ^v(?<version>.+)$
