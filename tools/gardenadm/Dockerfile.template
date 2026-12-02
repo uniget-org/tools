@@ -15,8 +15,6 @@ check-github-release-asset "gardener/gardener" "v${version}" "${filename}"
 curl --silent --show-error --location --fail --output "${uniget_cache_download}/${filename}" \
     "${url}"
 
-echo "### Verifying tarball"
-file "${uniget_cache_download}/${filename}"
 tar --file="${uniget_cache_download}/${filename}" --list
 tar --file="${uniget_cache_download}/${filename}" --extract --gzip --directory="${prefix}/bin" --no-same-owner \
     "gardenadm-linux-${alt_arch}"
