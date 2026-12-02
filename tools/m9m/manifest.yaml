@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: m9m
+description: Cloud-native workflow automation platform with embedded web UI, agents and direct workflow execution
+license:
+  name: MIT License
+  link: https://github.com/neul-labs/m9m/blob/main/LICENSE
+homepage: https://m9m.neullabs.com
+repository: https://github.com/neul-labs/m9m
+version: "0.2.1"
+tags:
+- category/development
+- lang/go
+- type/daemon
+- ai
+- agent
+- workflow
+check: ${binary} version | head -n 1 | cut -d' ' -f3
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: neul-labs/m9m
+  extractVersion: ^v(?<version>.+)$
