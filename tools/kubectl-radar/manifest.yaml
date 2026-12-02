@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: kubectl-radar
+description: The missing open-source Kubernetes UI with a built-in MCP server for AI agents, running as a kubectl plugin
+license:
+  name: Apache License 2.0
+  link: https://github.com/skyhook-io/radar/blob/main/LICENSE
+homepage: https://radarhq.io
+repository: https://github.com/skyhook-io/radar
+version: "1.22.1"
+tags:
+- category/operations
+- lang/go
+- type/cli
+- kubernetes
+- kubectl-plugin
+- dashboard
+- mcp
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: skyhook-io/radar
+  extractVersion: ^v(?<version>.+)$
