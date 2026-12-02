@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: opencodebox
+description: Runs OpenCode inside a bubblewrap sandbox for security isolation
+license:
+  name: MIT License
+  link: https://github.com/fityannugroho/opencodebox/blob/main/LICENSE
+homepage: https://github.com/fityannugroho/opencodebox
+repository: https://github.com/fityannugroho/opencodebox
+version: "0.4.4"
+tags:
+- category/security
+- ai
+- coding
+- lang/shell
+- type/cli
+check: ${binary} --version | grep -oP 'opencodebox v\K[\d.]+'
+runtime_dependencies:
+- bubblewrap
+- opencode
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-tags
+  package: fityannugroho/opencodebox
+  extractVersion: ^v(?<version>.+)$
