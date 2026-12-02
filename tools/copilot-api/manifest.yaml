@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: copilot-api
+description: Turns GitHub Copilot into an OpenAI/Anthropic API compatible server
+license:
+  name: MIT License
+  link: https://github.com/ericc-ch/copilot-api/blob/main/LICENSE
+homepage: https://ericc-ch.github.io/copilot-api
+repository: https://github.com/ericc-ch/copilot-api
+version: "0.7.0"
+tags:
+- org/github
+- ai
+- api
+- coding
+- category/development
+- lang/typescript
+- type/cli
+check: '${binary} debug | grep -oP ''Version: \K[\d.]+'''
+build_dependencies:
+- node-lts
+- npm
+runtime_dependencies:
+- node-lts
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: npm
+  package: copilot-api
