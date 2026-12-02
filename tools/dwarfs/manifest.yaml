@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: dwarfs
+description: A fast high-compression read-only file system for Linux, FreeBSD, macOS and Windows
+license:
+  name: MIT License
+  link: https://github.com/mhx/dwarfs/blob/main/COPYING.md
+homepage: https://github.com/mhx/dwarfs
+repository: https://github.com/mhx/dwarfs
+version: "0.15.10"
+tags:
+- fuse
+- compression
+- storage
+- lang/cpp
+- type/cli
+binary: mkdwarfs
+check: ${binary} --help 2>&1 | grep -oP 'mkdwarfs \(v\K[\d.]+'
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: mhx/dwarfs
+  extractVersion: ^v(?<version>.+)$

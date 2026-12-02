@@ -1,0 +1,23 @@
+#syntax=docker/dockerfile
+
+FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
+    /etc/profile.d/ \
+    /etc/profile.d/
+SHELL [ "bash", "-clo", "errexit" ]
+ARG name
+ARG version
+RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
+url="https://github.com/mhx/dwarfs/releases/download/v${version}/dwarfs-${version}-Linux-${arch}.tar.xz"
+filename="$( basename "${url}" )"
+
+check-github-release-asset "mhx/dwarfs" "v${version}" "${filename}"
+curl --silent --show-error --location --fail --output "${uniget_cache_download}/${filename}" \
+    "${url}"
+
+tar --file="${uniget_cache_download}/${filename}" --list
+tar --file="${uniget_cache_download}/${filename}" --extract --xz --directory="${prefix}" --strip-components=1 --no-same-owner \
+    "dwarfs-${version}-Linux-${arch}/bin" \
+    "dwarfs-${version}-Linux-${arch}/sbin" \
+    "dwarfs-${version}-Linux-${arch}/share"
+EOF
