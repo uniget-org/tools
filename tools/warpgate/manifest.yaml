@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: warpgate
+description: Fully transparent SSH, HTTPS, Kubernetes, database and RDP/VNC bastion that does not need client-side software
+license:
+  name: Apache License 2.0
+  link: https://github.com/warp-tech/warpgate/blob/main/LICENSE
+homepage: https://warpgate.null.page
+repository: https://github.com/warp-tech/warpgate
+version: "0.31.1"
+tags:
+- category/operations
+- lang/rust
+- type/daemon
+- authentication
+- infrastructure
+- ssh
+- tunneling
+check: ${binary} version | cut -d' ' -f2 | tr -d v
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: warp-tech/warpgate
+  extractVersion: ^v(?<version>.+)$
