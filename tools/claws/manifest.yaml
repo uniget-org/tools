@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: claws
+description: k9s-inspired TUI for AWS resource management with vim-style navigation
+license:
+  name: Apache License 2.0
+  link: https://github.com/clawscli/claws/blob/main/LICENSE
+homepage: https://github.com/clawscli/claws
+repository: https://github.com/clawscli/claws
+version: "0.18.1"
+tags:
+- category/terminal
+- cloud/aws
+- lang/go
+- type/tui
+- terminal
+- tui
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: clawscli/claws
+  extractVersion: ^v(?<version>.+)$
