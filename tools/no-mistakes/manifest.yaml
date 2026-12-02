@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: no-mistakes
+description: Local git proxy that validates pushes with an AI review pipeline before forwarding them and opening a clean PR
+license:
+  name: MIT License
+  link: https://github.com/kunchenguid/no-mistakes/blob/main/LICENSE
+homepage: https://kunchenguid.github.io/no-mistakes/
+repository: https://github.com/kunchenguid/no-mistakes
+version: "1.111.0"
+tags:
+- category/development
+- lang/go
+- type/cli
+- ai
+- agent
+- coding
+- git
+check: ${binary} --version | cut -d' ' -f3 | tr -d v
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: kunchenguid/no-mistakes
+  extractVersion: ^v(?<version>.+)$
