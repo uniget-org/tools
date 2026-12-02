@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: srectl
+description: Terminal UI for the srelens Kubernetes control room, with an MCP server for AI agents
+license:
+  name: MIT License
+  link: https://github.com/srelens/srelens/blob/dev/LICENSE
+homepage: https://srelens.com
+repository: https://github.com/srelens/srelens
+version: "0.18.1-267"
+tags:
+- category/operations
+- lang/rust
+- type/tui
+- kubernetes
+- mcp
+- terminal
+- tui
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: srelens/srelens
+  extractVersion: ^srelens-v(?<version>.+)$
