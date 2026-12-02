@@ -21,4 +21,4 @@ renovate:
   datasource: github-releases
   package: stevegrubb/libcap-ng
   extractVersion: ^v(?<version>.+)$
-binary: captest
+binary: pscap
