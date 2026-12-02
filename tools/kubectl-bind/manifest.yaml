@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: kubectl-bind
+description: Better support for service providers and consumers that reside in distinct Kubernetes clusters
+license:
+  name: Apache License 2.0
+  link: https://github.com/kbind-dev/kbind/blob/main/LICENSE
+homepage: https://kbind.dev
+repository: https://github.com/kbind-dev/kbind
+version: "0.8.2"
+tags:
+- kubernetes
+- kubectl
+- kubectl-plugin
+- lang/go
+- type/plugin
+check: ${binary} --version | grep -oP 'kube-bind-v\K[\d.]+'
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: kbind-dev/kbind
+  extractVersion: ^v(?<version>.+)$
