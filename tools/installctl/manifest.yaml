@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: installctl
+description: Runs untrusted installers in an unprivileged FUSE copy-on-write sandbox and lets you review changes before applying them
+license:
+  name: Apache License 2.0
+  link: https://github.com/yamixst/installctl/blob/main/LICENSE
+homepage: https://github.com/yamixst/installctl
+repository: https://github.com/yamixst/installctl
+version: "0.1.0"
+tags:
+- category/security
+- lang/rust
+- type/cli
+- fuse
+- sandbox
+check: ${binary} --version | cut -d' ' -f2
+build_dependencies:
+- rust
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: yamixst/installctl
+  extractVersion: ^v(?<version>.+)$
