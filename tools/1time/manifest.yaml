@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: 1time
+description: CLI client for end-to-end encrypted one-time secret and file sharing on 1time.io
+license:
+  name: MIT License
+  link: https://github.com/shingrus/1time.io/blob/master/LICENSE
+homepage: https://1time.io
+repository: https://github.com/shingrus/1time.io
+version: "0.7.0"
+tags:
+- category/security
+- lang/javascript
+- type/cli
+- encryption
+- password
+- secrets
+check: node --eval 'console.log(require("${target}/libexec/1time/node_modules/@1time/cli/package.json").version)'
+build_dependencies:
+- node-lts
+- npm
+runtime_dependencies:
+- node-lts
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: npm
+  package: "@1time/cli"
