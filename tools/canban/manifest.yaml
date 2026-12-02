@@ -7,7 +7,7 @@ license:
   link: https://github.com/jjyr/canban/blob/main/LICENSE
 homepage: https://canban.dev
 repository: https://github.com/jjyr/canban
-version: "20261124-4"
+version: "20261130-1"
 tags:
 - category/development
 - type/tui
