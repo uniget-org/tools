@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: gardenadm
+description: Bootstraps and manages self-hosted shoot clusters in the Gardener project
+license:
+  name: Apache License 2.0
+  link: https://github.com/gardener/gardener/blob/master/LICENSE
+homepage: https://gardener.cloud
+repository: https://github.com/gardener/gardener
+version: "1.154.6"
+tags:
+- kubernetes
+- k8s
+- infrastructure
+- lang/go
+- type/cli
+check: ${binary} version | cut -d' ' -f3 | tr -d v
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: gardener/gardener
+  extractVersion: ^v(?<version>.+)$
