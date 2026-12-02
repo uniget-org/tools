@@ -24,6 +24,6 @@ export CARGO_HOME=/usr/local/cargo
 export RUSTUP_HOME=/usr/local/rustup
 cargo build --release --target "${arch}-unknown-linux-gnu"
 cp "target/${arch}-unknown-linux-gnu/release/flawrence-runner" "${prefix}/bin/"
-cp "target/${arch}-unknown-linux-gnu/release/flawrence-index" "${prefix}/bin/"
+cp "target/${arch}-unknown-linux-gnu/release/flawrence-index-cli" "${prefix}/bin/"
 cp "target/${arch}-unknown-linux-gnu/release/flawrence-web" "${prefix}/bin/"
 EOF
