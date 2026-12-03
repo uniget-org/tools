@@ -6,7 +6,7 @@ license:
   link: https://github.com/koalaman/shellcheck/blob/master/LICENSE
 homepage: https://www.shellcheck.net
 repository: https://github.com/koalaman/shellcheck
-version: "0.11.0"
+version: "0.12.0"
 tags:
 - type/cli
 - category/development
