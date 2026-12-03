@@ -1,20 +1,23 @@
 #syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+FROM ghcr.io/uniget-org/tools/rust:latest AS rust
+
+FROM registry.gitlab.com/uniget-org/images/build-essential:26.04 AS prepare
 COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
     /etc/profile.d/ \
     /etc/profile.d/
 SHELL [ "bash", "-clo", "errexit" ]
+COPY --link --from=rust / /usr/local/
+WORKDIR /tmp/github.com/aws/aws-emulator
 ARG name
 ARG version
-RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
-url="https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/aws-emulator_${version}-1_${alt_arch}.deb"
-filename="$( basename "${url}" )"
-
-check-download "${url}"
-curl --silent --show-error --location --fail --output "${uniget_cache_download}/${filename}" \
-    "${url}"
-
-dpkg --extract "${uniget_cache_download}/${filename}" "/tmp"
-mv /tmp/opt/aws-emulator/bin/aws-emulator "${prefix}/bin/"
+RUN --mount=type=cache,target=/target \
+    --mount=type=cache,target=/usr/local/cargo/registry <<EOF
+check-clone "https://github.com/aws/aws-emulator" "v${version}"
+git clone -q --config advice.detachedHead=false --depth 1 --branch "v${version}" https://github.com/aws/aws-emulator .
+export CARGO_HOME=/usr/local/cargo
+export CARGO_TARGET_DIR=/target
+export RUSTUP_HOME=/usr/local/rustup
+cargo build --release --package aws-emulator-router --target "${arch}-unknown-linux-musl"
+cp "/target/${arch}-unknown-linux-musl/release/aws-emulator" "${prefix}/bin/"
 EOF
