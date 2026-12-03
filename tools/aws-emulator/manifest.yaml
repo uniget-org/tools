@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: aws-emulator
+description: Local emulator of the AWS APIs for testing software without calling AWS
+license:
+  name: CC0-1.0
+  link: https://github.com/aws/aws-emulator/blob/main/LICENSE
+homepage: https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html
+repository: https://github.com/aws/aws-emulator
+version: "1.0.1031"
+tags:
+- org/amazon
+- category/development
+- cloud/aws
+- lang/rust
+- type/cli
+- emulation
+- testing
+check: ${binary} -v | grep '^Version' | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: aws/aws-emulator
+  extractVersion: ^v(?<version>.+)$
