@@ -7,7 +7,7 @@ license:
   link: https://github.com/reproducible-containers/diffoci/blob/master/LICENSE
 homepage: https://github.com/reproducible-containers/diffoci
 repository: https://github.com/reproducible-containers/diffoci
-version: "0.1.8"
+version: "0.2.0"
 tags:
 - category/development
 - lang/go
