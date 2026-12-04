@@ -15,6 +15,7 @@ tags:
 - scan
 - lang/rust
 - type/cli
+- llm
 binary: flawrence-runner
 check: "" # No version output
 build_dependencies:
