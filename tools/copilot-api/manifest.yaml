@@ -16,6 +16,8 @@ tags:
 - category/development
 - lang/typescript
 - type/cli
+- llm
+- type/daemon
 check: '${binary} debug | grep -oP ''Version: \K[\d.]+'''
 build_dependencies:
 - node-lts
