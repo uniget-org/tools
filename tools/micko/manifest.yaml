@@ -12,10 +12,11 @@ tags:
 - category/operations
 - lang/go
 - type/tui
-- argocd
+- cicd
 - kubernetes
 - terminal
 - tui
+- k8s
 check: ${binary} --version | cut -d' ' -f2
 platforms:
 - linux/amd64
