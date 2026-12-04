@@ -7,7 +7,7 @@ license:
   link: https://github.com/SurgeDM/Surge/blob/main/LICENSE
 homepage: https://surgedm.github.io
 repository: https://github.com/SurgeDM/Surge
-version: "0.13.0"
+version: "0.13.1"
 tags:
 - category/terminal
 - component/network
