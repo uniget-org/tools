@@ -16,6 +16,9 @@ tags:
 - kubectl-plugin
 - dashboard
 - mcp
+- k8s
+- ai
+- llm
 check: ${binary} --version | cut -d' ' -f2
 platforms:
 - linux/amd64
