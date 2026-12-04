@@ -1,6 +1,6 @@
 ---
 name: tag-missing-assets
-description: Label open PRs with stuck/missing-asset when their failed Check build is caused by an unreachable download URL or missing release asset
+description: Label open type/renovate PRs with stuck/missing-asset when their failed Check build is caused by an unreachable download URL or missing release asset
 ---
 
 Label pull requests whose Check build failed because a download URL or release
@@ -18,17 +18,20 @@ The Check workflow is defined in `.github/workflows/check.yml` (name `Check`,
 job `Build container image`; displayed in the UI as
 `Check / Build container image (<tool>)`).
 
-Only consider PRs that do not already carry a `stuck/*` label. Include labels
-in the listing and filter out any PR whose labels contain an entry starting
-with `stuck/`:
+Only consider PRs labeled `type/renovate` that do not already carry a
+`stuck/*` label. Include labels in the listing and filter out any PR whose
+labels do not contain `type/renovate` or contain an entry starting with
+`stuck/`:
 
 ```sh
 gh pr list --repo uniget-org/tools --state open \
-  --json number,title,headRefName,headRefOid,labels
+  --json number,title,headRefName,headRefOid,labels \
+  --jq '.[] | select([.labels[].name] | index("type/renovate") != null and ([.[] | select(startswith("stuck/"))] | length == 0))'
 ```
 
-Discard every PR that has a label matching `stuck/*` before doing anything
-else. The remaining PRs are the candidates to inspect.
+Discard every PR that is not labeled `type/renovate` or has a label matching
+`stuck/*` before doing anything else. The remaining PRs are the candidates to
+inspect.
 
 For each remaining PR, find the most recent run of `check.yml` on its head
 branch and
