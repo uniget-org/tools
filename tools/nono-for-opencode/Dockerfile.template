@@ -1,0 +1,17 @@
+#syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+
+FROM registry.gitlab.com/uniget-org/images/alpine:3.24 AS alpine324
+
+FROM alpine324 AS prepare
+COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
+    /etc/profile.d/ \
+    /etc/profile.d/
+SHELL [ "bash", "-clo", "errexit" ]
+ARG name
+ARG version
+COPY opencode.sh /tmp/
+RUN <<EOF
+install --mode=0755 \
+    /tmp/opencode.sh \
+    "${prefix}/bin/opencode"
+EOF
