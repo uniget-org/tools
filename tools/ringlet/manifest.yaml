@@ -12,9 +12,10 @@ tags:
 - ai
 - agent
 - coding
-- multiplexer
+- manager
 - lang/rust
 - type/cli
+- category/development
 check: ${binary} --version | cut -d' ' -f2
 platforms:
 - linux/amd64
