@@ -7,7 +7,7 @@ license:
   link: https://github.com/kbind-dev/kbind/blob/main/LICENSE
 homepage: https://kbind.dev
 repository: https://github.com/kbind-dev/kbind
-version: "0.8.2"
+version: "2.0.0"
 tags:
 - kubernetes
 - kubectl
