@@ -14,6 +14,8 @@ tags:
 - kubectl-plugin
 - lang/go
 - type/plugin
+- k8s
+- category/operations
 check: ${binary} --version | grep -oP 'kube-bind-v\K[\d.]+'
 platforms:
 - linux/amd64
