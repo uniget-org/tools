@@ -14,5 +14,8 @@ ARG version
 RUN --mount=type=cache,target=/root/go/pkg/mod <<EOF
 git clone -q --config advice.detachedHead=false https://github.com/boostsecurityio/emBarrass .
 git checkout -q "${version}"
-go build -o "${prefix}/bin/embarass" ./cmd/embarass
+commit="$( git rev-parse --short HEAD )"
+date="$( git log -1 --format=%cI )"
+export CGO_ENABLED=0
+go build -trimpath -ldflags "-s -w -X main.Version=${version} -X main.Commit=${commit} -X main.Date=${date}" -o "${prefix}/bin/embarass" ./cmd/embarass
 EOF
