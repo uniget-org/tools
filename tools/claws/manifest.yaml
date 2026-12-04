@@ -9,7 +9,7 @@ homepage: https://github.com/clawscli/claws
 repository: https://github.com/clawscli/claws
 version: "0.18.1"
 tags:
-- category/terminal
+- category/operations
 - cloud/aws
 - lang/go
 - type/tui
