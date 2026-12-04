@@ -15,6 +15,8 @@ tags:
 - coding
 - type/cli
 - lang/typescript
+- category/development
+- llm
 binary: qwen
 check: ${binary} --version
 build_dependencies:
