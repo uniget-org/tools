@@ -7,7 +7,7 @@ license:
   link: https://github.com/btmux-dev/btmux/blob/main/LICENSE
 homepage: https://btmux-dev.github.io/btmux/
 repository: https://github.com/btmux-dev/btmux
-version: "0.0.234"
+version: "0.0.236"
 tags:
 - category/terminal
 - type/cli
