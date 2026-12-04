@@ -15,6 +15,7 @@ tags:
 - scan
 - lang/rust
 - type/cli
+- security
 check: ${binary} --version | grep -oP 'v\K\d+\.\d+\.\d+'
 platforms:
 - linux/amd64
