@@ -13,6 +13,7 @@ tags:
 - lang/go
 - type/cli
 - dependency
+- org/google
 check: "" # No version output
 build_dependencies:
 - go
