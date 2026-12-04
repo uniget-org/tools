@@ -16,6 +16,7 @@ tags:
 - type/cli
 - format/csv
 - format/json
+- k8s
 check: "" # No version flag
 platforms:
 - linux/amd64
