@@ -15,6 +15,7 @@ tags:
 - ai
 - llm
 - mcp
+- state/stale
 check: "" # No version parameter
 build_dependencies:
 - python-3.12

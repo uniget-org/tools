@@ -12,6 +12,7 @@ tags:
 - category/development
 - terminal
 - lang/c
+- state/stale
 check: ${binary} --version | cut -d' ' -f3 | cut -d- -f1
 platforms:
 - linux/amd64

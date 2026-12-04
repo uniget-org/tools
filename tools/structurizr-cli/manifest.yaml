@@ -12,6 +12,7 @@ tags:
 - lang/java
 - type/cli
 - state/deprecated
+- state/stale
 check: ${binary} help | grep structurizr-cli | cut -d' ' -f2
 runtime_dependencies:
 - openjdk-jre

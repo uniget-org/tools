@@ -16,6 +16,7 @@ tags:
 - lang/rust
 - type/cli
 - category/development
+- state/onemanshow
 check: ${binary} --version | cut -d' ' -f2
 platforms:
 - linux/amd64

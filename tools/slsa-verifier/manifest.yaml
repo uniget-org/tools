@@ -12,6 +12,7 @@ tags:
 - type/cli
 - lang/go
 - slsa
+- state/deprecated
 check: ${binary} version 2>&1 | grep ^GitVersion | tr -s ' ' | cut -d' ' -f2
 platforms:
 - linux/amd64

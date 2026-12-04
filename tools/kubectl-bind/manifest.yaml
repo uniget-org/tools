@@ -16,6 +16,7 @@ tags:
 - type/plugin
 - k8s
 - category/operations
+- cncf/sandbox
 check: ${binary} --version | grep -oP 'kube-bind-v\K[\d.]+'
 platforms:
 - linux/amd64

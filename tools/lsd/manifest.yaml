@@ -12,6 +12,7 @@ tags:
 - terminal
 - lang/rust
 - category/terminal
+- state/stale
 check: ${binary} --version | cut -d' ' -f2
 platforms:
 - linux/amd64

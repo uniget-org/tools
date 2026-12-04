@@ -12,6 +12,7 @@ tags:
 - category/development
 - lang/go
 - type/cli
+- state/stale
 check: ${binary} --version | cut -d, -f1 | cut -d' ' -f2
 platforms:
 - linux/amd64
