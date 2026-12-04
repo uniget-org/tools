@@ -10,7 +10,7 @@ repository: https://github.com/SurgeDM/Surge
 version: "0.13.0"
 tags:
 - category/terminal
-- network
+- component/network
 - tui
 - type/tui
 - http
