@@ -15,6 +15,7 @@ tags:
 - coding
 - lang/rust
 - type/cli
+- sandbox
 binary: box
 conflicts_with:
 - box
