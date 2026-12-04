@@ -13,6 +13,8 @@ tags:
 - gitops
 - lang/go
 - type/daemon
+- k8s
+- category/operations
 check: "" # No releases
 platforms:
 - linux/amd64
