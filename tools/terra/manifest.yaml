@@ -15,6 +15,7 @@ tags:
 - vm
 - lang/rust
 - type/cli
+- sandbox
 check: ${binary} --version | cut -d' ' -f2 | cut -d'+' -f1
 platforms:
 - linux/amd64
