@@ -7,7 +7,7 @@ license:
   link: https://github.com/skyhook-io/radar/blob/main/LICENSE
 homepage: https://radarhq.io
 repository: https://github.com/skyhook-io/radar
-version: "1.22.2"
+version: "1.23.1"
 tags:
 - category/operations
 - lang/go
