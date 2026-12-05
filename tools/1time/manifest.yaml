@@ -7,7 +7,7 @@ license:
   link: https://github.com/shingrus/1time.io/blob/master/LICENSE
 homepage: https://1time.io
 repository: https://github.com/shingrus/1time.io
-version: "0.7.0"
+version: "0.8.0"
 tags:
 - category/security
 - lang/javascript
