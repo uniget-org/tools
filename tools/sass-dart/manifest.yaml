@@ -13,8 +13,6 @@ tags:
 - lang/dart
 - type/cli
 check: ${binary} --version
-runtime_dependencies:
-- dart
 platforms:
 - linux/amd64
 - linux/arm64
