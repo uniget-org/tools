@@ -12,11 +12,11 @@ tags:
 - category/development
 - lang/dart
 - type/cli
+binary: ${target}/opt/dart/bin/dart
 check: ${binary} --version | cut -d' ' -f4
 platforms:
 - linux/amd64
 - linux/arm64
 renovate:
-  datasource: github-releases
+  datasource: github-tags
   package: dart-lang/sdk
-binary: ${target}/opt/dart/bin/dart
