@@ -1,0 +1,28 @@
+[Unit]
+Description=OpenArtifact artifact repository server
+Documentation=https://openartifact.github.io/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=openartifact
+Group=openartifact
+# Optional environment overrides of the config.
+EnvironmentFile=-/etc/openartifact/openartifact.env
+ExecStart=/{{ .Target }}/bin/openartifact -config /etc/openartifact/openartifact.yaml
+# Fails fast with a clear message while the config is still the shipped example
+# (the server refuses to start while database.password is CHANGE_ME).
+ExecStartPre=/{{ .Target }}/bin/openartifact verify /etc/openartifact/openartifact.yaml
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=90
+
+# Mild hardening; state and backups stay writable under /var/lib (storage.* in
+# the config). Operators can override anything with a systemd drop-in.
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

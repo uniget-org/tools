@@ -22,3 +22,13 @@ renovate:
   datasource: github-releases
   package: openartifact/openartifact
   extractVersion: ^v(?<version>.+)$
+messages:
+  usage: |-
+    - A systemd unit is provided in {{ .Target }}/etc/systemd/system/openartifact.service
+    - Create the service user and group:
+          useradd --system --home-dir /var/lib/openartifact --create-home openartifact
+    - Copy the example configuration and adapt it:
+          mkdir --parents /etc/openartifact
+          cp {{ .Target }}/share/doc/openartifact/openartifact.example.yaml /etc/openartifact/openartifact.yaml
+    - Enable and start the service using:
+          systemctl enable --now openartifact
