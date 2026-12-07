@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: likec4
+description: Toolchain for your architecture diagrams
+license:
+  name: MIT License
+  link: https://github.com/likec4/likec4/blob/main/LICENSE
+homepage: https://likec4.dev
+repository: https://github.com/likec4/likec4
+version: "1.61.1"
+tags:
+- category/development
+- lang/typescript
+- type/cli
+- diagram
+- graph
+- mcp
+check: ${binary} --version
+build_dependencies:
+- node-lts
+- npm
+runtime_dependencies:
+- node-lts
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: npm
+  package: likec4
