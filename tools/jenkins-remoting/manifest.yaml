@@ -5,7 +5,7 @@ license:
   name: MIT License
 homepage: https://jenkins.io/projects/remoting/
 repository: https://github.com/jenkinsci/remoting
-version: "3396.ve02b_5cde31b_2"
+version: "3398.v6017b_7079644"
 tags:
 - org/jenkins
 - category/operations
