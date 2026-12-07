@@ -7,6 +7,7 @@ COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
 SHELL [ "bash", "-clo", "errexit" ]
 ARG name
 ARG version
+COPY openartifact.service.go-template /uniget_bootstrap/etc/systemd/system/
 RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
 check-github-release-asset "openartifact/openartifact" "v${version}" "openartifact_${version}_linux_${alt_arch}.tar.gz"
 check-github-release-asset "openartifact/openartifact" "v${version}" "oa_${version}_linux_${alt_arch}.tar.gz"
