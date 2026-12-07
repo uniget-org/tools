@@ -7,7 +7,7 @@ license:
   link: https://github.com/allinurl/goaccess/blob/master/COPYING
 homepage: https://goaccess.io
 repository: https://github.com/allinurl/goaccess
-version: "1.10.2"
+version: "1.13.1"
 tags:
 - category/operations
 - lang/c
