@@ -7,7 +7,7 @@ license:
   link: https://github.com/gardener/gardener/blob/master/LICENSE
 homepage: https://gardener.cloud
 repository: https://github.com/gardener/gardener
-version: "1.154.6"
+version: "1.156.0"
 tags:
 - kubernetes
 - k8s
