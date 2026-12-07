@@ -14,6 +14,12 @@ tags:
 - lang/go
 - type/daemon
 - type/cli
+- oidc
+- sbom
+- standard/cyclonedx
+- standard/oci
+- standard/prometheus
+- standard/spdx
 check: ${binary} --version | cut -d' ' -f1
 platforms:
 - linux/amd64
