@@ -7,7 +7,7 @@ license:
   link: https://github.com/nicolargo/glances/blob/develop/COPYING
 homepage: https://github.com/nicolargo/glances
 repository: https://github.com/nicolargo/glances
-version: "4.5.10"
+version: "5.0.0"
 tags:
 - category/operations
 - lang/python
