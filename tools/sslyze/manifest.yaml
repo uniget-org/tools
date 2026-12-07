@@ -6,7 +6,7 @@ license:
   link: https://github.com/nabla-c0d3/sslyze/blob/master/LICENSE.txt
 homepage: https://github.com/nabla-c0d3/sslyze
 repository: https://github.com/nabla-c0d3/sslyze
-version: "7.0.0"
+version: "7.0.1"
 tags:
 - type/cli
 - category/security
