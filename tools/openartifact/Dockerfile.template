@@ -1,0 +1,36 @@
+#syntax=docker/dockerfile
+
+FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
+    /etc/profile.d/ \
+    /etc/profile.d/
+SHELL [ "bash", "-clo", "errexit" ]
+ARG name
+ARG version
+RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
+check-github-release-asset "openartifact/openartifact" "v${version}" "openartifact_${version}_linux_${alt_arch}.tar.gz"
+check-github-release-asset "openartifact/openartifact" "v${version}" "oa_${version}_linux_${alt_arch}.tar.gz"
+
+curl --silent --show-error --location --fail --output "${uniget_cache_download}/openartifact_${version}_linux_${alt_arch}.tar.gz" \
+    "https://github.com/openartifact/openartifact/releases/download/v${version}/openartifact_${version}_linux_${alt_arch}.tar.gz"
+curl --silent --show-error --location --fail --output "${uniget_cache_download}/oa_${version}_linux_${alt_arch}.tar.gz" \
+    "https://github.com/openartifact/openartifact/releases/download/v${version}/oa_${version}_linux_${alt_arch}.tar.gz"
+
+tar --file="${uniget_cache_download}/openartifact_${version}_linux_${alt_arch}.tar.gz" --list
+tar --file="${uniget_cache_download}/oa_${version}_linux_${alt_arch}.tar.gz" --list
+
+tar --file="${uniget_cache_download}/openartifact_${version}_linux_${alt_arch}.tar.gz" --extract --gzip --directory="${prefix}/bin" --no-same-owner openartifact resetpw
+tar --file="${uniget_cache_download}/oa_${version}_linux_${alt_arch}.tar.gz" --extract --gzip --directory="${prefix}/bin" --no-same-owner oa
+
+mkdir --parents \
+    "${prefix}/share/bash-completion/completions" \
+    "${prefix}/share/fish/vendor_completions.d" \
+    "${prefix}/share/zsh/site-functions" \
+    "${prefix}/share/doc/${name}"
+tar --file="${uniget_cache_download}/oa_${version}_linux_${alt_arch}.tar.gz" --extract --gzip --directory="${prefix}/share/bash-completion/completions" --strip-components=1 --no-same-owner completions/oa.bash
+tar --file="${uniget_cache_download}/oa_${version}_linux_${alt_arch}.tar.gz" --extract --gzip --directory="${prefix}/share/fish/vendor_completions.d" --strip-components=1 --no-same-owner completions/oa.fish
+tar --file="${uniget_cache_download}/oa_${version}_linux_${alt_arch}.tar.gz" --extract --gzip --directory="${prefix}/share/zsh/site-functions" --strip-components=1 --no-same-owner completions/_oa
+mv "${prefix}/share/bash-completion/completions/oa.bash" "${prefix}/share/bash-completion/completions/oa"
+
+tar --file="${uniget_cache_download}/openartifact_${version}_linux_${alt_arch}.tar.gz" --extract --gzip --directory="${prefix}/share/doc/${name}" --no-same-owner openartifact.example.yaml .env.example
+EOF
