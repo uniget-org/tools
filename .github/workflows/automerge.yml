@@ -7,6 +7,10 @@ on:
     types:
     - completed
 
+concurrency:
+  group: automerge
+  cancel-in-progress: false
+
 jobs:
 
   test:
@@ -87,8 +91,14 @@ jobs:
                     --data '{"body": "Attempting automerge. See '"${RUN_URL}"'."}'
 
         MERGEABLE_STATE="$( jq --raw-output '.mergeable_state' <<<"${PR_JSON}" )"
+        polls=0
         while test "${MERGEABLE_STATE}" == "unknown" || test "${MERGEABLE_STATE}" == "null"; do
             echo "Got mergeable state: ${MERGEABLE_STATE}"
+            if test "${polls}" -eq 12; then
+                echo "ERROR: Mergeable state is still ${MERGEABLE_STATE} after ${polls} polls"
+                exit 1
+            fi
+            sleep 5
             PR_JSON="$(
                 curl --silent --show-error --fail \
                     --header "Authorization: token ${GITHUB_TOKEN}" \
@@ -96,6 +106,7 @@ jobs:
                 | jq --compact-output '.'
             )"
             MERGEABLE_STATE="$( jq --raw-output '.mergeable_state' <<<"${PR_JSON}" )"
+            polls=$(( polls + 1 ))
         done
         case "${MERGEABLE_STATE}" in
             blocked)
@@ -149,7 +160,7 @@ jobs:
                     --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls/${PR}/merge" \
                     --data '{"merge_method": "rebase"}' \
                     --output merge.json \
-                    --write-out "${http_code}"
+                    --write-out '%{http_code}'
             )"
             if jq --exit-status 'select(.merged != null) | select(.merged == true)' merge.json >/dev/null; then
                 echo "    Merged"
@@ -161,13 +172,13 @@ jobs:
                 echo "    Max attempt reached"
                 break
 
-            elif test "${http_code}" -eq 405; then
+            elif test "${http_code}" -eq 405 || test "${http_code}" -eq 403; then
                 echo "    Sleeping"
                 cat merge.json
                 sleep 5
 
             else
-                echo "    Non-405 code"
+                echo "    Non-retryable code"
                 break
             fi
             attempt=$(( attempt + 1 ))
