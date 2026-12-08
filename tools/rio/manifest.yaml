@@ -19,4 +19,4 @@ platforms:
 renovate:
   datasource: github-releases
   package: raphamorim/rio
-  extractVersion: ^v?(?<v
+  extractVersion: ^v?(?<version>.+)$
