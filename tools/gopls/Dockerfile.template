@@ -1,0 +1,20 @@
+#syntax=docker/dockerfile
+
+FROM ghcr.io/uniget-org/tools/go:latest AS go
+
+FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
+    /etc/profile.d/ \
+    /etc/profile.d/
+SHELL [ "bash", "-clo", "errexit" ]
+ARG name
+ARG version
+COPY --link --from=go / /usr/local/
+WORKDIR /go/src/golang.org/x/tools
+ARG name
+ARG version
+RUN --mount=type=cache,target=/root/go/pkg/mod <<EOF
+check-clone "https://github.com/golang/tools" "gopls/v${version}"
+git clone -q --config advice.detachedHead=false --depth 1 --branch "gopls/v${version}" https://github.com/golang/tools .
+go build -C gopls -ldflags "-X main.version=v${version}" -o "${prefix}/bin/gopls" .
+EOF

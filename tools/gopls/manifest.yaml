@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: gopls
+description: Official language server for the Go programming language, developed by the Go team
+license:
+  name: BSD 3-Clause License
+  link: https://github.com/golang/tools/blob/master/LICENSE
+homepage: https://go.dev/gopls
+repository: https://github.com/golang/tools
+version: "0.24.0"
+tags:
+- org/google
+- category/development
+- lang/go
+- type/cli
+check: ${binary} version | cut -d' ' -f2 | tr -d v
+build_dependencies:
+- go
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: golang/tools
+  extractVersion: ^gopls/v(?<version>.+)$
