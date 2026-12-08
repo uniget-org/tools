@@ -17,7 +17,7 @@ tags:
 - k8s
 - category/operations
 - cncf/sandbox
-check: ${binary} --version | grep -oP 'kube-bind-v\K[\d.]+'
+check: ${binary} --version | cut -d' ' -f3 | tr -d v
 platforms:
 - linux/amd64
 - linux/arm64
