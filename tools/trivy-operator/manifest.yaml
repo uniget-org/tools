@@ -13,7 +13,7 @@ tags:
 - lang/go
 - kubernetes
 - k8s
-check: OPERATOR_NAMESPACE="" ${binary} --version 2>&1 | head -1 | jq --raw-output '.buildInfo.Version'
+check: OPERATOR_NAMESPACE="" ${binary} --version 2>&1 |  grep ^{ | jq --raw-output '.buildInfo.Version'
 platforms:
 - linux/amd64
 - linux/arm64
