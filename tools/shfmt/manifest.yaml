@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: shfmt
+description: Shell parser, formatter, and interpreter for bash, POSIX shell and mksh
+license:
+  name: BSD 3-Clause License
+  link: https://github.com/mvdan/sh/blob/master/LICENSE
+homepage: https://github.com/mvdan/sh
+repository: https://github.com/mvdan/sh
+version: "3.15.0"
+tags:
+- category/development
+- lang/go
+- type/cli
+check: ${binary} --version | tr -d v
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: mvdan/sh
+  extractVersion: ^v(?<version>.+)$
