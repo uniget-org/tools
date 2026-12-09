@@ -7,7 +7,7 @@ license:
   link: https://github.com/vitali87/croft/blob/main/LICENSE
 homepage: https://croft.software
 repository: https://github.com/vitali87/croft
-version: "0.2.232"
+version: "0.2.258"
 tags:
 - category/development
 - type/tui
