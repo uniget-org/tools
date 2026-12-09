@@ -6,7 +6,7 @@ license:
   link: https://github.com/sighupio/furyctl/blob/main/LICENSE
 homepage: https://sighup.io
 repository: https://github.com/sighupio/furyctl
-version: "0.36.2"
+version: "0.36.3"
 tags:
 - type/cli
 - kubernetes
