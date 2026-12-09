@@ -7,7 +7,7 @@ license:
   link: https://github.com/vercel-labs/agent-desktop/blob/main/LICENSE
 homepage: https://agent-browser.dev/desktop
 repository: https://github.com/vercel-labs/agent-desktop
-version: "1.4.0"
+version: "1.4.1"
 tags:
 - category/development
 - lang/rust
