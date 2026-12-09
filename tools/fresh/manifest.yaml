@@ -7,7 +7,7 @@ license:
   link: https://github.com/sinelaw/fresh/blob/main/LICENSE
 homepage: https://getfresh.dev/
 repository: https://github.com/sinelaw/fresh
-version: "0.5.10"
+version: "0.5.11"
 tags:
 - category/development
 - type/tui
