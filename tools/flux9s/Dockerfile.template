@@ -3,7 +3,7 @@
 FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS ubuntu2604
 FROM registry.gitlab.com/uniget-org/images/build-essential:26.04 AS build-essential2604
 FROM registry.gitlab.com/uniget-org/images/alpine:3.25@sha256:5bdb9030280733341ac58c2e3eec3bea7ab149503e8890a4d59fcbd04d1e1723 AS alpine324
-FROM registry.gitlab.com/uniget-org/images/build-base:3.24 AS build-base324
+FROM registry.gitlab.com/uniget-org/images/build-base:3.25@sha256:3e64c0efa08e14093fc2a87685f98a71f490c709f0ad460731d10cf914d9c74f AS build-base324
 
 FROM ubuntu2604 AS prepare
 COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
