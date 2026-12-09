@@ -20,7 +20,7 @@ cargo build --release --target "$(uname -m)-unknown-linux-musl"
 cp "target/$(uname -m)-unknown-linux-musl/release/fj" "/usr/local/bin/"
 EOF
 
-FROM registry.gitlab.com/uniget-org/images/alpine:3.24 AS prepare
+FROM registry.gitlab.com/uniget-org/images/alpine:3.25@sha256:5bdb9030280733341ac58c2e3eec3bea7ab149503e8890a4d59fcbd04d1e1723 AS prepare
 COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
     /etc/profile.d/ \
     /etc/profile.d/
