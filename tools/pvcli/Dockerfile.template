@@ -21,7 +21,7 @@ cargo build --release --target "$(uname -m)-unknown-linux-gnu"
 cp "target/$(uname -m)-unknown-linux-gnu/release/pvcli" "/usr/local/bin/"
 EOF
 
-FROM registry.gitlab.com/uniget-org/images/build-base:3.24 AS prepare
+FROM registry.gitlab.com/uniget-org/images/build-base:3.25@sha256:3e64c0efa08e14093fc2a87685f98a71f490c709f0ad460731d10cf914d9c74f AS prepare
 COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
     /etc/profile.d/ \
     /etc/profile.d/
