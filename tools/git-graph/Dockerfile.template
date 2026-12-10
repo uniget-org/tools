@@ -1,20 +1,26 @@
 #syntax=docker/dockerfile
 
-FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+FROM rust:alpine AS build
+RUN <<EOF
+apk update
+apk add \
+    build-base \
+    git \
+    bash
+EOF
+WORKDIR /tmp/github.com/mlange-42/git-graph
+ARG version
+RUN <<EOF
+git clone -q --config advice.detachedHead=false --depth 1 --branch "v${version}" https://github.com/mlange-42/git-graph .
+cargo build --release --target "$(uname -m)-unknown-linux-musl"
+cp "target/$(uname -m)-unknown-linux-musl/release/git-graph" /usr/local/bin/
+EOF
+
+FROM registry.gitlab.com/uniget-org/images/alpine:3.25 AS prepare
 COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
     /etc/profile.d/ \
     /etc/profile.d/
 SHELL [ "bash", "-clo", "errexit" ]
 ARG name
 ARG version
-RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
-url="https://github.com/mlange-42/git-graph/releases/download/${version}/git-graph-${version}-linux-${alt_arch}.tar.gz"
-filename="$( basename "${url}" )"
-
-check-github-release-asset "mlange-42/git-graph" "${version}" "${filename}"
-curl --silent --show-error --location --fail --output "${uniget_cache_download}/${filename}" \
-    "${url}"
-
-tar --file="${uniget_cache_download}/${filename}" --list
-tar --file="${uniget_cache_download}/${filename}" --extract --gzip --directory="${prefix}/bin/" --no-same-owner
-EOF
+COPY --from=build /usr/local/bin/git-graph /uniget_bootstrap/bin/git-graph
