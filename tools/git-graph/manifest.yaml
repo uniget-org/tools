@@ -6,7 +6,7 @@ license:
   link: https://github.com/mlange-42/git-graph/blob/master/LICENSE
 homepage: https://github.com/mlange-42/git-graph
 repository: https://github.com/mlange-42/git-graph
-version: "v0.9.1"
+version: "0.9.1"
 tags:
 - category/development
 - type/cli
@@ -19,3 +19,4 @@ platforms:
 renovate:
   datasource: github-releases
   package: mlange-42/git-graph
+  extractVersion: ^v(?<version>.+)$
