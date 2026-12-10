@@ -12,7 +12,7 @@ tags:
 - category/development
 - lang/c
 - type/cli
-check: ${binary} --version
+check: DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 ${binary} --version
 platforms:
 - linux/amd64
 - linux/arm64
