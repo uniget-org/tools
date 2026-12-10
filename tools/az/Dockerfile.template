@@ -19,6 +19,7 @@ pipx-fix-venv-pyvenv-cfg azure-cli
 
 ln --symbolic --relative --force "${prefix}/libexec/pipx/venvs/azure-cli/bin/az" "${prefix}/bin/az"
 ln --symbolic --relative --force "${prefix}/bin/python3" "${prefix}/libexec/pipx/venvs/azure-cli/bin/python3.12"
+ln --symbolic --relative --force "${prefix}/bin/python3" "${prefix}/libexec/pipx/shared/bin/python3.12"
 
 mv "${prefix}/libexec/pipx/venvs/azure-cli/bin/az" "${prefix}/libexec/pipx/venvs/azure-cli/bin/az.go-template"
 sed -i "s|#\!${prefix}|#\!{{ .Target }}|" "${prefix}/libexec/pipx/venvs/azure-cli/bin/az.go-template"
