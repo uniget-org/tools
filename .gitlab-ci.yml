@@ -1,3 +1,6 @@
+include:
+- local: pipeline/docker.yaml
+
 variables:
   METADATA_CHANGES_FROM_SHA:
     description: Force pipeline to collect changes relative to supplied commit SHA
@@ -15,20 +18,6 @@ variables:
     options:
     - "true"
     - "false"
-
-.docker:
-  variables:
-    DOCKER_CERT_DIR: ""
-  services:
-  - name: docker:29.10.1-dind@sha256:637dfe00c0d4978768f4037864ecf8cb35f7a7ca6125f588fda21846f324141f
-  image: docker:29.10.1@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679
-  before_script: |
-    echo "${CI_REGISTRY_PASSWORD}" \
-    | docker login "${CI_REGISTRY}" \
-        --username="${CI_REGISTRY_USER}" \
-        --password-stdin
-  after_script: |
-    docker logout "${CI_REGISTRY}"
 
 build_single:
   rules:
@@ -144,6 +133,9 @@ metadata:
     - uniget_download
   extends:
   - .docker
+  - .dind
+  - .docker_login
+  - .docker_logout
   id_tokens:
     SIGSTORE_ID_TOKEN:
       aud: sigstore
