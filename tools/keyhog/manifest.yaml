@@ -14,11 +14,9 @@ tags:
 - lang/rust
 - secrets
 - standard/git
-check: ${binary} --version | grep ^KeyHog | cut -d' ' -f2 | tr -d v
+check: "" # Tool removed
 platforms:
 - linux/amd64
 - linux/arm64
-renovate:
-  datasource: github-releases
-  package: santhreal/keyhog
-  extractVersion: ^v(?<version>.+)$
+lifecycle:
+  removed_with_reason: Repository is gone
