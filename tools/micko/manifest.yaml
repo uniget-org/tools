@@ -7,7 +7,7 @@ license:
   link: https://github.com/ficaa1/micko/blob/main/LICENSE
 homepage: http://www.filipbiljic.com/micko/
 repository: https://github.com/ficaa1/micko
-version: "0.9.1"
+version: "0.9.2"
 tags:
 - category/operations
 - lang/go
