@@ -9,14 +9,14 @@ ARG name
 ARG version
 
 RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
-url="https://github.com/btmux-dev/btmux/releases/download/v${version}/btmux-${arch}-unknown-linux-gnu"
+url="https://github.com/oodi-dev/oodi/releases/download/v${version}/oodi-${arch}-unknown-linux-gnu"
 filename="$( basename "${url}" )"
 
-check-github-release-asset "btmux-dev/btmux" "v${version}" "${filename}"
+check-github-release-asset "oodi-dev/oodi" "v${version}" "${filename}"
 curl --silent --show-error --location --fail --output "${uniget_cache_download}/${filename}" \
     "${url}"
 
 install --mode=0755 \
     "${uniget_cache_download}/${filename}" \
-    "${prefix}/bin/btmux"
+    "${prefix}/bin/oodi"
 EOF
