@@ -14,7 +14,7 @@ tags:
 - type/daemon
 - cicd
 - cloud/azure
-check: ${binary} --version
+check: DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 ${binary} --version
 platforms:
 - linux/amd64
 renovate:
