@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: bramble
+description: Local-first password manager with end-to-end encrypted device-to-device sync. Desktop app with quick access, scheduled backups and SSH agent
+license:
+  name: GNU General Public License v3.0
+  link: https://github.com/bramble-sh/bramble/blob/main/LICENSE
+homepage: https://bramble.sh
+repository: https://github.com/bramble-sh/bramble
+version: "0.25.1"
+tags:
+- category/security
+- lang/rust
+- type/gui
+check: "" # GUI app without non-interactive version output
+binary: bramble-desktop
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: bramble-sh/bramble
+  extractVersion: ^(?<version>.+)-desktop$
+messages:
+  update: |
+    The desktop app needs system libraries:
+    libwebkit2gtk-4.1-0, libgtk-3-0 and libayatana-appindicator3-1.
+
+    Activate the desktop integration by running the following command:
+    $ update-desktop-database -v ~/.local/share/applications

@@ -1,0 +1,32 @@
+#syntax=docker/dockerfile
+
+FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
+    /etc/profile.d/ \
+    /etc/profile.d/
+SHELL [ "bash", "-clo", "errexit" ]
+ARG name
+ARG version
+RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
+echo "### Installing the desktop package"
+url="https://github.com/bramble-sh/bramble/releases/download/${version}-desktop/Bramble_${version}_${alt_arch}.deb"
+filename="$( basename "${url}" )"
+
+check-github-release-asset "bramble-sh/bramble" "${version}-desktop" "${filename}"
+curl --silent --show-error --location --fail --output "${uniget_cache_download}/${filename}" \
+    "${url}"
+
+dpkg --extract "${uniget_cache_download}/${filename}" "/tmp/bramble"
+install --mode=0755 \
+    "/tmp/bramble/usr/bin/bramble-desktop" \
+    "/tmp/bramble/usr/bin/bramble-proxy" \
+    "${prefix}/bin/"
+mkdir -p "${prefix}/share/applications" "${prefix}/share/bramble" "${prefix}/share/icons/hicolor"
+install --mode=0644 \
+    "/tmp/bramble/usr/share/applications/Bramble.desktop" \
+    "${prefix}/share/applications/Bramble.desktop"
+install --mode=0644 \
+    "/tmp/bramble/usr/share/bramble/bramble-keyring.asc" \
+    "${prefix}/share/bramble/bramble-keyring.asc"
+cp --archive "/tmp/bramble/usr/share/icons/hicolor/." "${prefix}/share/icons/hicolor/"
+EOF
