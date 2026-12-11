@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
 $schema: https://tools.uniget.dev/schema.yaml
-name: btmux
+name: oodi
 description: A persistent terminal workspace and session manager for desktop, browser, and mobile. tmux-style UI, built-in dev tools, and coding agent support
 license:
   name: MIT License
-  link: https://github.com/btmux-dev/btmux/blob/main/LICENSE
-homepage: https://btmux-dev.github.io/btmux/
-repository: https://github.com/btmux-dev/btmux
+  link: https://github.com/oodi-dev/oodi/blob/main/LICENSE
+homepage: https://oodi-dev.github.io/oodi/
+repository: https://github.com/oodi-dev/oodi
 version: "0.0.246"
 tags:
 - category/terminal
@@ -19,5 +19,5 @@ platforms:
 - linux/arm64
 renovate:
   datasource: github-releases
-  package: btmux-dev/btmux
+  package: oodi-dev/oodi
   extractVersion: ^v(?<version>.+)$
