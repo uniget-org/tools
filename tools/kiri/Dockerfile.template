@@ -1,0 +1,28 @@
+#syntax=docker/dockerfile
+
+FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
+    /etc/profile.d/ \
+    /etc/profile.d/
+SHELL [ "bash", "-clo", "errexit" ]
+ARG name
+ARG version
+RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
+echo "### Installing the headless kiri-lite package"
+url="https://github.com/libracoder/kiri/releases/download/v${version}/kiri-lite_${version}_${alt_arch}.deb"
+filename="$( basename "${url}" )"
+
+check-github-release-asset "libracoder/kiri" "v${version}" "${filename}"
+curl --silent --show-error --location --fail --output "${uniget_cache_download}/${filename}" \
+    "${url}"
+
+dpkg --extract "${uniget_cache_download}/${filename}" "/tmp/kiri"
+install --mode=0755 \
+    "/tmp/kiri/usr/bin/kiri" \
+    "/tmp/kiri/usr/bin/kiri-forge" \
+    "/tmp/kiri/usr/bin/kiri-init" \
+    "${prefix}/bin/"
+sed -e 's|^ExecStart=/usr/bin/kiri|ExecStart={{ .Target }}/bin/kiri|' \
+    "/tmp/kiri/lib/systemd/system/kiri.service" \
+    > "${prefix}/etc/systemd/system/kiri.service.go-template"
+EOF
