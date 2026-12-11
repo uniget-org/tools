@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: tinybrowser
+description: Tiny headless web browser speaking the Chrome DevTools Protocol and W3C WebDriver, driven by Playwright and Selenium
+license:
+  name: MIT License
+  link: https://github.com/tinybrowser-dev/tinybrowser/blob/main/LICENSE
+homepage: https://tinybrowser.ericc.ch
+repository: https://github.com/tinybrowser-dev/tinybrowser
+version: "0.0.20"
+tags:
+- category/development
+- lang/rust
+- type/cli
+- browser
+- testing
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+renovate:
+  datasource: github-releases
+  package: tinybrowser-dev/tinybrowser
+  extractVersion: ^v(?<version>.+)$
