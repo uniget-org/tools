@@ -22,3 +22,9 @@ export RUSTFLAGS='-C target-feature=+crt-static'
 cargo build --release --target "${arch}-unknown-linux-gnu"
 cp "target/${arch}-unknown-linux-gnu/release/grafatui" "${prefix}/bin/"
 EOF
+RUN <<EOF
+"${prefix}/bin/grafatui" completions bash >"${prefix}/share/bash-completion/completions/grafatui"
+"${prefix}/bin/grafatui" completions fish >"${prefix}/share/fish/vendor_completions.d/grafatui.fish"
+"${prefix}/bin/grafatui" completions zsh >"${prefix}/share/zsh/vendor-completions/_grafatui"
+"${prefix}/bin/grafatui" man >"${prefix}/share/man/man1/grafatui.1"
+EOF
