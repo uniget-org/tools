@@ -15,7 +15,7 @@ tags:
 - ai
 - llm
 - mcp
-check: ${target}/libexec/pipx/venvs/huggingface_hub/bin/python -c 'import importlib.metadata; print(importlib.metadata.version("huggingface_hub"))'
+check: ${target}/libexec/pipx/venvs/huggingface-hub/bin/python -c 'import importlib.metadata; print(importlib.metadata.version("huggingface_hub"))'
 build_dependencies:
 - python-3.12
 - pipx
