@@ -15,8 +15,8 @@ ARG version
 RUN --mount=type=cache,target=/root/.cache/pip <<EOF
 export PIPX_HOME="${prefix}/libexec/pipx"
 export PIPX_BIN_DIR="${prefix}/bin"
-pipx install "huggingface_hub==${version}"
-pipx-fix-venv-pyvenv-cfg huggingface_hub
-ln --symbolic --relative --force "${prefix}/libexec/pipx/venvs/huggingface_hub/bin/hf" "${prefix}/bin/hf"
-sed -i "s|#\!${prefix}/|#\!/|" "${prefix}/libexec/pipx/venvs/huggingface_hub/bin/hf"
+pipx install "huggingface-hub==${version}"
+pipx-fix-venv-pyvenv-cfg huggingface-hub
+ln --symbolic --relative --force "${prefix}/libexec/pipx/venvs/huggingface-hub/bin/hf" "${prefix}/bin/hf"
+sed -i "s|#\!${prefix}/|#\!/|" "${prefix}/libexec/pipx/venvs/huggingface-hub/bin/hf"
 EOF
