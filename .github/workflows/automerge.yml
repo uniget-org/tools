@@ -23,6 +23,7 @@ jobs:
       contents: write
       actions: write
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
 
     - name: Install uniget
@@ -35,19 +36,32 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         REF: ${{ github.event.workflow_run.head_branch }}
+        SHA: ${{ github.event.workflow_run.head_sha }}
       run: |
         set -o errexit -o pipefail
+
+        post_comment() {
+            curl --silent --show-error --fail \
+                --request POST \
+                --header "Authorization: Bearer ${GITHUB_TOKEN}" \
+                --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${1}/comments" \
+                --data "$( jq --null-input --arg body "${2}" '{body: $body}' )"
+        }
         
         echo "Running on branch: ${REF}"
+        echo "Checked commit: ${SHA}"
         PR_JSON="$(
             curl --silent --show-error --fail --header "Authorization: token ${GITHUB_TOKEN}" \
-                --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls?state=open&head=uniget-org:${REF}" \
+                --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls" \
+                --get \
+                --data-urlencode "state=open" \
+                --data-urlencode "head=${GITHUB_REPOSITORY%%/*}:${REF}" \
             | jq '.[]'
         )"
-        PR="$( jq --raw-output '.number' <<<"${PR_JSON}" )"
-        if test -z "${PR}"; then
-            echo "ERROR: Failed to retrieve PR number from event payload"
-            exit 1
+        PR="$( jq --raw-output --arg sha "${SHA}" 'select(.head.sha == $sha) | .number' <<<"${PR_JSON}" )"
+        if test -z "${PR}" || test "${PR}" = "null"; then
+            echo "No open PR for branch ${REF} matching commit ${SHA}. Nothing to do"
+            exit 0
         fi
         echo "PR ${PR} uses branch ${REF}"
         
@@ -56,6 +70,8 @@ jobs:
             curl --silent --show-error --fail --header "Authorization: token ${GITHUB_TOKEN}" \
                 --request POST \
                 --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/cancel"
+            echo "Waiting for cancellation"
+            sleep 60
         fi
 
         TOOLS="$(
@@ -68,14 +84,12 @@ jobs:
         )"
         if test "$( wc -l <<<"${TOOLS}" )" -gt 256; then
             echo "ERROR: Too many tools changed in PR ${PR}. Cannot proceed with automerge"
-            curl --silent --show-error --fail \
-                --request POST \
-                --header "Authorization: Bearer ${GITHUB_TOKEN}" \
-                --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" \
-                --data '{"body": "Too many tools changed in this PR. Cannot proceed with automerge."}'
+            post_comment "${PR}" "Too many tools changed in this PR. Cannot proceed with automerge."
             curl --silent --show-error --fail --header "Authorization: token ${GITHUB_TOKEN}" \
                 --request POST \
                 --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/cancel"
+            echo "Waiting for cancellation"
+            sleep 60
         fi
 
         RUN_URL="$(
@@ -85,11 +99,7 @@ jobs:
         )"
         echo "Extracted HTML URL for this run: ${RUN_URL}."
 
-        curl --silent --show-error --fail \
-                    --request POST \
-                    --header "Authorization: Bearer ${GITHUB_TOKEN}" \
-                    --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" \
-                    --data '{"body": "Attempting automerge. See '"${RUN_URL}"'."}'
+        post_comment "${PR}" "Attempting automerge. See ${RUN_URL}."
 
         MERGEABLE_STATE="$( jq --raw-output '.mergeable_state' <<<"${PR_JSON}" )"
         polls=0
@@ -112,37 +122,30 @@ jobs:
         case "${MERGEABLE_STATE}" in
             blocked)
                 echo "PR ${PR} is blocked and cannot be merged"
-                curl --silent --show-error --fail \
-                    --request POST \
-                    --header "Authorization: Bearer ${GITHUB_TOKEN}" \
-                    --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" \
-                    --data '{"body": "PR is blocked and cannot be merged. See '"${RUN_URL}"'."}'
+                post_comment "${PR}" "PR is blocked and cannot be merged. See ${RUN_URL}."
                 echo "Aborting workflow"
                 exit 1
                 ;;
             clean)
                 echo "PR ${PR} is clean and can be merged"
-                curl --silent --show-error --fail \
-                    --request POST \
-                    --header "Authorization: Bearer ${GITHUB_TOKEN}" \
-                    --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" \
-                    --data '{"body": "PR is clean and can be merged. See '"${RUN_URL}"'."}'
+                post_comment "${PR}" "PR is clean and can be merged. See ${RUN_URL}."
                 ;;
             unstable)
                 echo "PR ${PR} is unstable and cannot be merged"
-                curl --silent --show-error --fail \
-                    --request POST \
-                    --header "Authorization: Bearer ${GITHUB_TOKEN}" \
-                    --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" \
-                    --data '{"body": "PR is unstable and cannot be merged. See '"${RUN_URL}"'."}'
+                post_comment "${PR}" "PR is unstable and cannot be merged. See ${RUN_URL}."
+                ;;
+            dirty)
+                echo "PR ${PR} has merge conflicts"
+                post_comment "${PR}" "PR has merge conflicts and cannot be merged. Renovate will rebase. See ${RUN_URL}."
+                exit 0
+                ;;
+            draft)
+                echo "PR ${PR} is a draft and cannot be merged"
+                exit 0
                 ;;
             *)
                 echo "ERROR: Unknown mergeable_state ${MERGEABLE_STATE} for PR ${PR}"
-                curl --silent --show-error --fail \
-                    --request POST \
-                    --header "Authorization: Bearer ${GITHUB_TOKEN}" \
-                    --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" \
-                    --data '{"body": "PR has unknown mergeable_state ('"${MERGEABLE_STATE}"') and cannot be merged. See '"${RUN_URL}"'."}'
+                post_comment "${PR}" "PR has unknown mergeable_state (${MERGEABLE_STATE}) and cannot be merged. See ${RUN_URL}."
                 echo "Aborting workflow"
                 exit 1
                 ;;
@@ -150,16 +153,16 @@ jobs:
         echo "PR ${PR} is ready for auto-merge"
 
         echo "Merging PR ${PR}..."
-        http_code="405"
         merged=false
-        max_attempts=3
+        max_attempts=5
         attempt=1
+        delay=5
         while true; do
             echo "  Attempt ${attempt}"
             http_code="$(
-                curl --silent --request PUT --header "Authorization: token ${GITHUB_TOKEN}" \
+                curl --silent --show-error --request PUT --header "Authorization: token ${GITHUB_TOKEN}" \
                     --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls/${PR}/merge" \
-                    --data '{"merge_method": "rebase"}' \
+                    --data "$( jq --null-input --arg sha "${SHA}" '{sha: $sha, merge_method: "rebase"}' )" \
                     --output merge.json \
                     --write-out '%{http_code}'
             )"
@@ -169,19 +172,38 @@ jobs:
                 break
             fi
             echo "    Got HTTP code ${http_code}"
+            cat merge.json
             if test "${attempt}" -eq "${max_attempts}"; then
-                echo "    Max attempt reached"
-                break
-
-            elif test "${http_code}" -eq 405 || test "${http_code}" -eq 403; then
-                echo "    Sleeping"
-                cat merge.json
-                sleep 5
-
-            else
-                echo "    Non-retryable code"
+                echo "    Max attempts reached"
                 break
             fi
+            case "${http_code}" in
+                409)
+                    echo "    Head changed, re-checking PR"
+                    PR_HEAD_SHA="$( curl --silent --show-error --fail --header "Authorization: token ${GITHUB_TOKEN}" \
+                        --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls/${PR}" \
+                        | jq --raw-output '.head.sha' )"
+                    if test "${PR_HEAD_SHA}" != "${SHA}"; then
+                        echo "    PR head is now ${PR_HEAD_SHA} but checked commit was ${SHA}. Stopping"
+                        exit 0
+                    fi
+                    echo "    Retrying merge"
+                    ;;
+                403)
+                    echo "    Retrying in ${delay}s"
+                    sleep "${delay}"
+                    delay=$(( delay * 2 ))
+                    ;;
+                5??)
+                    echo "    Retrying in ${delay}s"
+                    sleep "${delay}"
+                    delay=$(( delay * 2 ))
+                    ;;
+                *)
+                    echo "    Non-retryable code"
+                    break
+                    ;;
+            esac
             attempt=$(( attempt + 1 ))
         done
         if ! ${merged}; then
@@ -190,10 +212,15 @@ jobs:
         fi
         echo "PR ${PR} has been merged"
 
-        echo "Deleting branch ${REF}..."
-        if ! curl --silent --show-error --fail --request DELETE --header "Authorization: token ${GITHUB_TOKEN}" \
-                --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/git/refs/heads/${REF}"; then
-            echo "ERROR: Unable to delete branch ${REF} from PR ${PR}"
-            exit 1
+        HEAD_REPO="$( jq --raw-output '.head.repo.full_name // empty' <<<"${PR_JSON}" )"
+        if test -z "${HEAD_REPO}" || test "${HEAD_REPO}" != "${GITHUB_REPOSITORY}"; then
+            echo "Branch ${REF} belongs to ${HEAD_REPO:-another repository}. Not deleting"
+        else
+            echo "Deleting branch ${REF}..."
+            if ! curl --silent --show-error --fail --request DELETE --header "Authorization: token ${GITHUB_TOKEN}" \
+                    --url "https://api.github.com/repos/${GITHUB_REPOSITORY}/git/refs/heads/${REF}"; then
+                echo "ERROR: Unable to delete branch ${REF} from PR ${PR}"
+                exit 1
+            fi
+            echo "Branch ${REF} has been deleted"
         fi
-        echo "Branch ${REF} has been deleted"
