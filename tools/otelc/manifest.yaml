@@ -10,7 +10,7 @@ repository: https://github.com/open-telemetry/opentelemetry-go-compile-instrumen
 version: "1.3.0"
 tags:
 - org/opentelemetry
-- cncf/sandbox
+- cncf/incubating
 - category/development
 - lang/go
 - type/cli
