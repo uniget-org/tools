@@ -7,11 +7,16 @@ entrypoint:
 cmd: []
 
 kits:
-- docker.io/sbx/opencode-mixin:2.4.2
+- docker.io/sbx/opencode-mixin:2.5.0
 
 #printf '%s' "$MELIOUS_API_KEY" | sbx secret set-custom \
 #  --host api.melious.ai \
 #  --env MELIOUS_API_KEY \
 #  --value-stdin
+#printf '%s' "OPENROUTER_API_KEY" | sbx secret set-custom \
+#  --host openrouter.ai \
+#  --env OPENROUTER_API_KEY \
+#  --value-stdin
 env:
   MELIOUS_API_KEY: sbx-cs-Au6vZj755aJAgcMJ
+  OPENROUTER_API_KEY: sbx-cs-Q2tha6bjB88ERcer
