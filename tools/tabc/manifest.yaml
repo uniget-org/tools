@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: tabc
+description: OCI runtime that runs each container in a browser tab, on a Linux kernel compiled to WebAssembly
+license:
+  name: MIT License
+  link: https://github.com/fzakaria/tabc/blob/main/LICENSE
+homepage: https://github.com/fzakaria/tabc
+repository: https://github.com/fzakaria/tabc
+version: "1.3.0"
+tags:
+- standard/oci
+- container/runtime
+- category/operations
+- lang/go
+- type/cli
+- browser
+- wasm
+check: ${binary} --version | head -n 1 | cut -d' ' -f3
+platforms:
+- linux/amd64
+- linux/arm64
+runtime_dependencies:
+- docker
+renovate:
+  datasource: github-releases
+  package: fzakaria/tabc
+  extractVersion: ^v(?<version>.+)$
