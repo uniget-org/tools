@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: hf
+description: CLI to manage files and repositories on the Hugging Face Hub. Download models, upload datasets and manage Spaces from the terminal
+license:
+  name: Apache License 2.0
+  link: https://github.com/huggingface/huggingface_hub/blob/main/LICENSE
+homepage: https://huggingface.co/docs/huggingface_hub/guides/cli
+repository: https://github.com/huggingface/huggingface_hub
+version: "2.7.0"
+tags:
+- category/development
+- lang/python
+- type/cli
+- ai
+- llm
+- mcp
+check: ${target}/libexec/pipx/venvs/huggingface_hub/bin/python -c 'import importlib.metadata; print(importlib.metadata.version("huggingface_hub"))'
+build_dependencies:
+- python-3.12
+- pipx
+runtime_dependencies:
+- python-3.12
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: pypi
+  package: huggingface_hub
