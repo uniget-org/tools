@@ -10,6 +10,7 @@ repository: https://github.com/fedexist/grafatui
 version: "0.1.19"
 tags:
 - category/monitoring
+- observability/metrics
 - lang/rust
 - type/tui
 - tui
