@@ -9,8 +9,9 @@ homepage: https://kiro.dev/cli/
 repository: https://kiro.dev/docs/cli/
 version: "3.10.2"
 tags:
-- org/aws
+- org/amazon
 - category/development
+- lang/rust
 - type/cli
 - ai
 - llm
