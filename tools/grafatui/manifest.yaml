@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: grafatui
+description: A keyboard-driven TUI for Prometheus with Grafana dashboard import support
+license:
+  name: Apache License 2.0
+  link: https://github.com/fedexist/grafatui/blob/main/LICENSE
+homepage: https://fedexist.github.io/grafatui/
+repository: https://github.com/fedexist/grafatui
+version: "0.1.19"
+tags:
+- category/monitoring
+- lang/rust
+- type/tui
+- tui
+- terminal
+- prometheus
+- grafana
+- o11y
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+build_dependencies:
+- rust
+renovate:
+  datasource: github-releases
+  package: fedexist/grafatui
+  extractVersion: ^v(?<version>.+)$
