@@ -10,6 +10,7 @@ repository: https://github.com/libracoder/kiri
 version: "0.3.2"
 tags:
 - container/runtime
+- standard/docker
 - category/operations
 - lang/rust
 - type/cli
