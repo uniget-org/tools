@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: kiro-cli
+description: AI-powered agentic coding assistant for the terminal. Successor of the Amazon Q Developer CLI
+license:
+  name: Custom
+  link: https://aws.amazon.com/service-terms/
+homepage: https://kiro.dev/cli/
+repository: https://kiro.dev/docs/cli/
+version: "3.10.2"
+tags:
+- org/amazon
+- category/development
+- lang/rust
+- type/cli
+- ai
+- llm
+- coding
+- agent
+- mcp
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+messages:
+  update: |
+    Kiro CLI supersedes the Amazon Q Developer CLI (tool q).
+
+    Disable telemetry:
+
+      TELEMETRY_ENABLED=false kiro-cli [...]
