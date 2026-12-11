@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: kiri
+description: Tiny, fast container runtime for Linux with a Docker-compatible API, working with the docker CLI, Compose and buildx you already use
+license:
+  name: Apache License 2.0
+  link: https://github.com/libracoder/kiri/blob/main/LICENSE
+homepage: https://runkiri.com
+repository: https://github.com/libracoder/kiri
+version: "0.3.2"
+tags:
+- container/runtime
+- category/operations
+- lang/rust
+- type/cli
+- type/daemon
+- docker
+check: ${binary} --version | cut -d' ' -f2
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: libracoder/kiri
+  extractVersion: ^v(?<version>.+)$
+messages:
+  update: |
+    The Kiri daemon runs containers on the host kernel:
+
+      sudo kiri daemon
+
+    ... or via the bundled systemd unit:
+
+      systemctl enable --now kiri
