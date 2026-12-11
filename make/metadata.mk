@@ -7,13 +7,13 @@ history.json: ; $(info $(M) Creating $@...)
 metadata.json: \
 		$(addsuffix /manifest-minimal.json,$(TOOLS)) \
 		; $(info $(M) Creating $@...)
-	@jq --slurp --compact-output --arg revision "$(GIT_COMMIT_SHA)" '{"revision": $$revision, "tools": map(.tools[])}' $(addsuffix /manifest-minimal.json,$(TOOLS)) \
+	@jq --slurp --compact-output --arg revision "$(GIT_COMMIT_SHA)" '{"revision": $$revision, "source": {"templates": {"asset": "oci://ghcr.io/uniget-org/tools/{{ .name }}:latest"}, "verifier": {"type": "sigstore-oci", "options": {"issuer": "https://token.actions.githubusercontent.com", "subjectRegex": "https://github\\.com/uniget-org/tools/\\.github/workflows/[^.]+\\.yml@.+"}}}, "tools": map(.tools[])}' $(addsuffix /manifest-minimal.json,$(TOOLS)) \
 	>$@
 
 metadata-renovate.json: \
 		$(addsuffix /manifest.json,$(TOOLS)) \
 		; $(info $(M) Creating $@...)
-	@jq --slurp --compact-output --arg revision "$(GIT_COMMIT_SHA)" '{"revision": $$revision, "tools": map(.tools[])}' $(addsuffix /manifest.json,$(TOOLS)) \
+	@jq --slurp --compact-output --arg revision "$(GIT_COMMIT_SHA)" '{"revision": $$revision, "source": {"templates": {"asset": "oci://ghcr.io/uniget-org/tools/{{ .name }}:latest"}, "verifier": {"type": "sigstore-oci", "options": {"issuer": "https://token.actions.githubusercontent.com", "subjectRegex": "https://github\\.com/uniget-org/tools/\\.github/workflows/[^.]+\\.yml@.+"}}}, "tools": map(.tools[])}' $(addsuffix /manifest.json,$(TOOLS)) \
 	>$@
 
 %.sigstore.json: ; $(info $(M) Signing $@...)
