@@ -12,6 +12,7 @@ tags:
 - category/security
 - lang/rust
 - type/gui
+- password
 check: "" # GUI app without non-interactive version output
 binary: bramble-desktop
 platforms:
