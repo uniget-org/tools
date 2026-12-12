@@ -7,7 +7,7 @@ license:
   link: https://github.com/productaize/bogrod/blob/master/LICENSE
 homepage: https://github.com/productaize/bogrod
 repository: https://github.com/productaize/bogrod
-version: "0.4.5"
+version: "0.4.6"
 tags:
 - category/security
 - lang/python
