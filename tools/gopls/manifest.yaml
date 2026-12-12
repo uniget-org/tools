@@ -7,7 +7,7 @@ license:
   link: https://github.com/golang/tools/blob/master/LICENSE
 homepage: https://go.dev/gopls
 repository: https://github.com/golang/tools
-version: "0.24.0"
+version: "0.25.0"
 tags:
 - org/google
 - category/development
