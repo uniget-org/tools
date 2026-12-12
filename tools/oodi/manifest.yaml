@@ -7,7 +7,7 @@ license:
   link: https://github.com/oodi-dev/oodi/blob/main/LICENSE
 homepage: https://oodi-dev.github.io/oodi/
 repository: https://github.com/oodi-dev/oodi
-version: "0.0.246"
+version: "0.0.248"
 tags:
 - category/terminal
 - type/cli
