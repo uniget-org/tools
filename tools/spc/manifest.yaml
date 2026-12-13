@@ -7,7 +7,7 @@ license:
   link: https://github.com/crazywhalecc/static-php-cli/blob/main/LICENSE
 homepage: https://static-php.dev
 repository: https://github.com/crazywhalecc/static-php-cli
-version: "3.0.0"
+version: "3.0.1"
 tags:
 - category/development
 - lang/php
