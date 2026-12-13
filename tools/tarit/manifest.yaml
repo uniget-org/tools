@@ -7,7 +7,7 @@ license:
   link: https://github.com/instavm/tarit/blob/main/LICENSE
 homepage: https://github.com/instavm/tarit
 repository: https://github.com/instavm/tarit
-version: "0.1.2"
+version: "0.2.0"
 tags:
 - category/security
 - type/cli
