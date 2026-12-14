@@ -18,6 +18,7 @@
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
   "platformAutomerge": true,
+  "automerge": true,
   "rebaseWhen": "conflicted",
   "rebaseLabel": "renovate/rebase",
   "stopUpdatingLabel": "renovate/stop-updating",
