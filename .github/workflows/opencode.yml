@@ -48,10 +48,12 @@ jobs:
           # Team entries: membership via API, deny if the check fails
           grep -E '^@[^/]+/' <<< "$owners" > teams.txt || true
           while read -r team; do
-            org=${team%@*}
-            slug=${team#*/}
+            team_plain=${team#*@}
+            org=${team_plain%/*}
+            slug=${team_plain#*/}
+            echo "Checking membership for $AUTHOR in organization $org, team $team_plain, slug $slug"
             if gh api "/orgs/$org/teams/$slug/members/$AUTHOR" > /dev/null 2>&1; then
-              echo "$AUTHOR is a code owner via $team"
+              echo "$AUTHOR is a code owner via $team_plain"
               exit 0
             fi
           done < teams.txt
