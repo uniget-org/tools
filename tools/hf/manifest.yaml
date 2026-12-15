@@ -15,10 +15,10 @@ tags:
 - ai
 - llm
 - mcp
-check: ${target}/libexec/pipx/venvs/huggingface-hub/bin/python -c 'import importlib.metadata; print(importlib.metadata.version("huggingface_hub"))'
+check: ${target}/bin/hf version --quiet
 build_dependencies:
 - python-3.12
-- pipx
+- shiv
 runtime_dependencies:
 - python-3.12
 platforms:
