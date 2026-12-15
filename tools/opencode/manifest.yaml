@@ -4,9 +4,9 @@ name: opencode
 description: AI coding agent, built for the terminal
 license:
   name: MIT License
-  link: https://github.com/sst/opencode/blob/dev/LICENSE
+  link: https://github.com/anomalyco/opencode/blob/dev/LICENSE
 homepage: https://opencode.ai/
-repository: https://github.com/sst/opencode
+repository: https://github.com/anomalyco/opencode
 version: "2.5.1"
 tags:
 - category/development
@@ -19,13 +19,10 @@ tags:
 - agent
 - mcp
 check: ${binary} --version
-build_dependencies:
-- node-lts
-runtime_dependencies:
-- node-lts
 platforms:
 - linux/amd64
 - linux/arm64
 renovate:
-  datasource: npm
-  package: "@opencode/cli"
+  datasource: github-releases
+  package: anomalyco/opencode
+  extractVersion: ^v(?<version>.+)$
