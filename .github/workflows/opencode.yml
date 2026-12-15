@@ -1,4 +1,4 @@
-name: opencode
+name: OpenCode
 
 on:
   issue_comment:
@@ -13,13 +13,19 @@ jobs:
       )
     runs-on: ubuntu-latest
     steps:
+
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
           persist-credentials: false
+      
+      - name: Setup OpenCode
+        run: |
+          curl --silent --show-error --location --fail \
+              https://github.com/anomalyco/opencode/releases/latest/download/opencode-linux-x64.tar.gz \
+          | tar -xzC /usr/local/bin/
 
       - name: Run OpenCode
-        uses: anomalyco/opencode/github@latest
-        with:
-          model: openrouter/free
+        run: |
+          /usr/local/bin/opencode run '${{ github.event.comment.body }}'
