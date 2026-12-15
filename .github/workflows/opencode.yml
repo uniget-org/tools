@@ -7,7 +7,8 @@ on:
 jobs:
   opencode:
     if: |
-      github.event.issue.pull_request && (
+      github.event.issue.pull_request &&
+      github.event.comment.author_association == 'MEMBER' && (
         contains(github.event.comment.body, '/oc') ||
         contains(github.event.comment.body, '/opencode')
       )
@@ -23,43 +24,6 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       
-      - name: Check comment author is code owner
-        env:
-          GH_TOKEN: ${{ github.token }}
-          AUTHOR: ${{ github.event.comment.user.login }}
-        run: |
-          file=""
-          for candidate in CODEOWNERS .github/CODEOWNERS docs/CODEOWNERS; do
-            if [ -f "$candidate" ]; then
-              file="$candidate"
-              break
-            fi
-          done
-          if [ -z "$file" ]; then
-            echo "::error::No CODEOWNERS file found — cannot verify comment author"
-            exit 1
-          fi
-          # All owner tokens in the file: @user and @org/team
-          owners=$(awk '{for (i = 1; i <= NF; i++) if ($i ~ /^@/) print $i}' "$file" | sort -u)
-          if grep -qx "@$AUTHOR" <<< "$owners"; then
-            echo "$AUTHOR is a code owner (direct entry in $file)"
-            exit 0
-          fi
-          # Team entries: membership via API, deny if the check fails
-          grep -E '^@[^/]+/' <<< "$owners" > teams.txt || true
-          while read -r team; do
-            team_plain=${team#*@}
-            org=${team_plain%/*}
-            slug=${team_plain#*/}
-            echo "Checking membership for $AUTHOR in organization $org, team $team_plain, slug $slug"
-            if gh api "/orgs/$org/teams/$slug/members/$AUTHOR"; then
-              echo "$AUTHOR is a code owner via $team_plain"
-              exit 0
-            fi
-          done < teams.txt
-          echo "::error::$AUTHOR is not a code owner"
-          exit 1
-
       - name: Setup OpenCode
         run: |
           curl --silent --show-error --location --fail \
