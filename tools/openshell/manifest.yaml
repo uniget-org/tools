@@ -4,9 +4,9 @@ name: openshell
 description: Safe, private runtime for fleets of autonomous AI agents with kernel-level sandbox enforcement and formally verified policies
 license:
   name: Apache License 2.0
-  link: https://github.com/NVIDIA/OpenShell/blob/main/LICENSE
+  link: https://github.com/ai-openshell/openshell/blob/main/LICENSE
 homepage: https://docs.nvidia.com/openshell/latest/
-repository: https://github.com/NVIDIA/OpenShell
+repository: https://github.com/ai-openshell/openshell
 version: "0.1.12"
 tags:
 - org/nvidia
@@ -22,5 +22,5 @@ platforms:
 - linux/arm64
 renovate:
   datasource: github-releases
-  package: NVIDIA/OpenShell
+  package: ai-openshell/openshell
   extractVersion: ^v(?<version>.+)$
