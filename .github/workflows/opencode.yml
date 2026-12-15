@@ -52,7 +52,7 @@ jobs:
             org=${team_plain%/*}
             slug=${team_plain#*/}
             echo "Checking membership for $AUTHOR in organization $org, team $team_plain, slug $slug"
-            if gh api "/orgs/$org/teams/$slug/members/$AUTHOR" > /dev/null 2>&1; then
+            if gh api "/orgs/$org/teams/$slug/members/$AUTHOR"; then
               echo "$AUTHOR is a code owner via $team_plain"
               exit 0
             fi
