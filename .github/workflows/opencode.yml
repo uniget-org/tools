@@ -12,6 +12,9 @@ jobs:
         contains(github.event.comment.body, '/opencode')
       )
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
 
       - name: Checkout repository
@@ -28,4 +31,19 @@ jobs:
 
       - name: Run OpenCode
         run: |
-          /usr/local/bin/opencode run '${{ github.event.comment.body }}'
+          /usr/local/bin/opencode run '${{ github.event.comment.body }}' \
+            > opencode-output.txt
+          cat opencode-output.txt
+
+      - name: Post answer as comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            printf 'OpenCode answered [this comment](%s):\n\n' \
+              '${{ github.event.comment.html_url }}'
+            cat opencode-output.txt
+            printf '\n---\nFull details: [workflow run](%s)\n' "$RUN_URL"
+          } > comment.md
+          gh pr comment "${{ github.event.issue.number }}" --body-file comment.md
