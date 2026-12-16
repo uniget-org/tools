@@ -7,7 +7,7 @@ license:
   link: https://github.com/fedexist/grafatui/blob/main/LICENSE
 homepage: https://fedexist.github.io/grafatui/
 repository: https://github.com/fedexist/grafatui
-version: "0.1.19"
+version: "0.1.20"
 tags:
 - category/monitoring
 - observability/metrics
