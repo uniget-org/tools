@@ -6,7 +6,7 @@ license:
   link: https://github.com/superfly/flyctl/blob/master/LICENSE
 homepage: https://fly.io
 repository: https://github.com/superfly/flyctl
-version: "0.5.35"
+version: "0.5.36"
 tags:
 - type/cli
 - cicd
