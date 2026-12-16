@@ -161,10 +161,14 @@ jobs:
     name: Build container images successfully
     needs:
     - build
+    if: always()
     runs-on: ubuntu-24.04
     steps:
     - run: |
-        true
+        if test "${{ needs.build.result }}" != "success"; then
+            echo "### Build failed: ${{ needs.build.result }}."
+            exit 1
+        fi
 
   collect_versions:
     name: Collect versions for tools
