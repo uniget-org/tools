@@ -22,7 +22,7 @@ for BINARY in openshell openshell-prover openshell-sandbox; do
     tar --file="${uniget_cache_download}/${filename}" --extract --gzip --directory="${prefix}/bin/" --no-same-owner
 done
 
-for BINARY in openshell-gateway openshell-driver-docker openshell-driver-podman openshell-driver-vm openshell-supervisor; do
+for BINARY in openshell-gateway openshell-supervisor; do
     url="${base_url}/${BINARY}-${arch}-unknown-linux-gnu.tar.gz"
     filename="$( basename "${url}" )"
 
