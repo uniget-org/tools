@@ -29,3 +29,7 @@ messages:
     Disable telemetry:
 
       TELEMETRY_ENABLED=false kiro-cli [...]
+renovate:
+  datasource: gitlab-releases
+  package: uniget-org/renovate-custom
+  extractVersion: ^kiro/(?<version>.+)$
