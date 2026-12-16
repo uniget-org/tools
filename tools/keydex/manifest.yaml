@@ -7,7 +7,7 @@ license:
   link: https://github.com/shikaan/keydex/blob/main/LICENSE
 homepage: https://github.com/shikaan/keydex
 repository: https://github.com/shikaan/keydex
-version: "0.13.0"
+version: "0.14.0"
 tags:
 - category/terminal
 - lang/go
