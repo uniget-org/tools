@@ -20,5 +20,3 @@ renovate:
   datasource: github-releases
   package: projectdiscovery/vulnx
   extractVersion: ^v(?<version>.+)$
-conflicts_with:
-- vulnx
