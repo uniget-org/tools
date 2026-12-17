@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: holos
+description: Docker Compose-style YAML for single-host KVM/QEMU stacks. Define multi-VM stacks in one file with cloud-init and generated SSH access
+license:
+  name: Apache-2.0
+  link: https://github.com/zeroecco/holos/blob/main/LICENSE
+homepage: https://zeroecco.github.io/holos/
+repository: https://github.com/zeroecco/holos
+version: "0.7.1"
+tags:
+- category/operations
+- type/cli
+- kvm
+- management
+- vm
+- emulation
+- standard/compose
+- lang/go
+check: ${binary} version --short
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: zeroecco/holos
+  extractVersion: ^v(?<version>.+)$
