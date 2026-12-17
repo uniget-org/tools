@@ -7,7 +7,7 @@ license:
   link: https://github.com/penberg/chimera/blob/main/LICENSE.md
 homepage: https://github.com/penberg/chimera
 repository: https://github.com/penberg/chimera
-version: "5a74638319a74c155cabd4771e774a7b3ef6d712"
+version: "08accfb31260978e4e08413a46284efb174d566c"
 tags:
 - type/cli
 - category/security
