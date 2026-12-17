@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: cliamp
+description: Retro terminal music player inspired by Winamp with support for local files, streams, radio, podcasts and streaming services
+license:
+  name: MIT
+  link: https://github.com/bjarneo/cliamp/blob/main/LICENSE
+homepage: https://cliamp.stream
+repository: https://github.com/bjarneo/cliamp
+version: "3.0.2"
+tags:
+- category/music
+- type/cli
+- type/tui
+- terminal
+- lang/go
+check: ${binary} --version | cut -d' ' -f3 | tr -d v
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: bjarneo/cliamp
+  extractVersion: ^v(?<version>.+)$

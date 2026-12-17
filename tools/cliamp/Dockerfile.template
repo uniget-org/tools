@@ -1,0 +1,30 @@
+#syntax=docker/dockerfile
+
+FROM registry.gitlab.com/uniget-org/images/ubuntu:26.04 AS prepare
+COPY --from=ghcr.io/uniget-org/tools/uniget-build:latest \
+    /etc/profile.d/ \
+    /etc/profile.d/
+SHELL [ "bash", "-clo", "errexit" ]
+ARG name
+ARG version
+RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
+url="https://github.com/bjarneo/cliamp/releases/download/v${version}/cliamp-linux-${alt_arch}"
+filename="$( basename "${url}" )"
+
+check-github-release-asset "bjarneo/cliamp" "v${version}" "${filename}"
+curl --silent --show-error --location --fail --output "${uniget_cache_download}/${filename}" \
+    "${url}"
+
+install --mode=0755 \
+    "${uniget_cache_download}/${filename}" \
+    "${prefix}/bin/cliamp"
+EOF
+
+RUN --mount=type=cache,target=/var/cache/apt <<EOF
+apt-get update
+apt-get -y install --no-install-recommends libasound2t64
+
+"${prefix}/bin/cliamp" completion bash >"${prefix}/share/bash-completion/completions/cliamp"
+"${prefix}/bin/cliamp" completion fish >"${prefix}/share/fish/vendor_completions.d/cliamp.fish"
+"${prefix}/bin/cliamp" completion zsh >"${prefix}/share/zsh/vendor-completions/_cliamp"
+EOF
