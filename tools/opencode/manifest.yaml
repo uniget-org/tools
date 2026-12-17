@@ -7,7 +7,7 @@ license:
   link: https://github.com/anomalyco/opencode/blob/dev/LICENSE
 homepage: https://opencode.ai/
 repository: https://github.com/anomalyco/opencode
-version: "2.5.1"
+version: "2.6.1"
 tags:
 - category/development
 - lang/javascript
