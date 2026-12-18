@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: substrate
+description: CLI for managing Agent Substrate actors and worker pools on Kubernetes
+license:
+  name: Apache License 2.0
+  link: https://github.com/agent-substrate/substrate/blob/main/LICENSE
+homepage: https://ate.dev
+repository: https://github.com/agent-substrate/substrate
+version: "1.1.0"
+tags:
+- category/operations
+- lang/go
+- type/cli
+- kubernetes
+- k8s
+- agent
+- ai
+- sandbox
+- cncf/sandbox
+check: ${binary} --version | cut -d' ' -f3 | tr -d v
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: agent-substrate/substrate
+  extractVersion: ^v(?<version>.+)$
+binary: kubectl-ate
