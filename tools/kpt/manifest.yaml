@@ -15,7 +15,7 @@ tags:
 - kubernetes
 - k8s
 - cncf/sandbox
-check: ${binary} version
+check: ${binary} version --short
 platforms:
 - linux/amd64
 renovate:
