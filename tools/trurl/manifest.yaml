@@ -4,7 +4,7 @@ name: trurl
 description: Command line tool for URL parsing and manipulation
 homepage: https://github.com/curl/trurl
 repository: https://github.com/curl/trurl
-version: "0.16.1"
+version: "0.16.2"
 tags:
 - org/curl
 - category/development
