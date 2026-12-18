@@ -8,17 +8,18 @@ SHELL [ "bash", "-clo", "errexit" ]
 ARG name
 ARG version
 RUN --mount=type=cache,target=/var/cache/uniget/download <<EOF
-url="https://github.com/kptdev/kpt/releases/download/v${version}/kpt_linux_${alt_arch}-${version}.tar.gz"
+url="https://github.com/kptdev/kpt/releases/download/cli%2Fv${version}/kpt_linux_${alt_arch}"
 filename="$( basename "${url}" )"
 
-check-github-release-asset "kptdev/kpt" "v${version}" "${filename}"
+check-github-release-asset "kptdev/kpt" "cli/v${version}" "${filename}"
 curl --silent --show-error --location --fail --output "${uniget_cache_download}/${filename}" \
     "${url}"
 
-tar --file="${uniget_cache_download}/${filename}" --list
-tar --file="${uniget_cache_download}/${filename}" --extract --gzip --directory="${prefix}/bin/" --no-same-owner \
-    kpt
-    
+install --mode=0755 \
+    "${uniget_cache_download}/${filename}" \
+    "${prefix}/bin/kpt"
+EOF
+RUN <<EOF    
 "${prefix}/bin/kpt" completion bash >"${prefix}/share/bash-completion/completions/kpt"
 "${prefix}/bin/kpt" completion fish >"${prefix}/share/fish/vendor_completions.d/kpt.fish"
 "${prefix}/bin/kpt" completion zsh >"${prefix}/share/zsh/vendor-completions/_kpt"
