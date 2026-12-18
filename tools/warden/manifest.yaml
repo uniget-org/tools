@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://tools.uniget.dev/schema.yaml
+$schema: https://tools.uniget.dev/schema.yaml
+name: warden
+description: Enforcement point for AI agents that authorizes requests, governs agents, and brokers credentials
+license:
+  name: MPL-2.0
+  link: https://github.com/stephnangue/warden/blob/main/LICENSE
+homepage: https://wardengateway.com
+repository: https://github.com/stephnangue/warden
+version: "0.23.0"
+tags:
+- category/security
+- lang/go
+- type/cli
+- type/daemon
+- agent
+- ai
+- mcp
+- authentication
+check: ${binary} --version | cut -d' ' -f3
+platforms:
+- linux/amd64
+- linux/arm64
+renovate:
+  datasource: github-releases
+  package: stephnangue/warden
+  extractVersion: ^v(?<version>.+)$
