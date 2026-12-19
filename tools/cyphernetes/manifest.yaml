@@ -7,7 +7,7 @@ license:
   link: https://github.com/AvitalTamir/cyphernetes/blob/main/LICENSE
 homepage: https://github.com/AvitalTamir/cyphernetes
 repository: https://github.com/AvitalTamir/cyphernetes
-version: "0.18.2"
+version: "1.0.0"
 tags:
 - category/operations
 - lang/go
