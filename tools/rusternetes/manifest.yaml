@@ -7,7 +7,7 @@ license:
   link: https://github.com/calfonso/rusternetes/blob/main/LICENSE
 homepage: https://github.com/calfonso/rusternetes
 repository: https://github.com/calfonso/rusternetes
-version: "2298ec65c70e59332ba6051591291ab06aade1cc"
+version: "d2f15ac9e522dc31204abf6cc73c9c12a50dd89c"
 tags:
 - category/operations
 - lang/rust
