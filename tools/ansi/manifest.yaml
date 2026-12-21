@@ -6,7 +6,7 @@ license:
   link: https://github.com/fidian/ansi/blob/master/LICENSE.md
 homepage: https://github.com/fidian/ansi
 repository: https://github.com/fidian/ansi
-version: "3.0.1"
+version: "4.2.0"
 tags:
 - type/cli
 - terminal
