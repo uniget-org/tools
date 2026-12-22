@@ -6,7 +6,7 @@ license:
   link: https://github.com/jsonnet-bundler/jsonnet-bundler/blob/master/LICENSE
 homepage: https://github.com/jsonnet-bundler/jsonnet-bundler
 repository: https://github.com/jsonnet-bundler/jsonnet-bundler
-version: "0.6.0"
+version: "0.6.1"
 tags:
 - templating
 - lang/go
