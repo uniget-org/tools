@@ -7,7 +7,7 @@ license:
   link: https://aws.amazon.com/service-terms/
 homepage: https://kiro.dev/cli/
 repository: https://kiro.dev/docs/cli/
-version: "3.13.0"
+version: "3.14.0"
 tags:
 - org/amazon
 - category/development
