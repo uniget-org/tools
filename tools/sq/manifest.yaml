@@ -6,7 +6,7 @@ license:
   link: https://github.com/neilotoole/sq/blob/master/LICENSE
 homepage: https://sq.io
 repository: https://github.com/neilotoole/sq
-version: "0.58.2"
+version: "0.59.0"
 tags:
 - type/cli
 - category/operations
