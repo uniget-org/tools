@@ -7,7 +7,7 @@ license:
   link: https://github.com/GeyserMC/Geyser/blob/master/LICENSE
 homepage: hhttps://geysermc.org/wiki/geyser/
 repository: https://github.com/GeyserMC/Geyser
-version: "2.12.2.1352"
+version: "2.13.0.1357"
 tags:
 - category/games
 - lang/java
