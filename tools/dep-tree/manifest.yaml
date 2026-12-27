@@ -7,7 +7,7 @@ license:
   link: https://github.com/gabotechs/dep-tree/blob/main/LICENSE
 homepage: https://github.com/gabotechs/dep-tree
 repository: https://github.com/gabotechs/dep-tree
-version: "0.25.1"
+version: "0.28.0"
 tags:
 - category/development
 - lang/go
