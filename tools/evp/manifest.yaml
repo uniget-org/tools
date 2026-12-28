@@ -7,7 +7,7 @@ license:
   link: https://github.com/HalFrgrd/evp/blob/main/LICENSE
 homepage: https://github.com/HalFrgrd/evp
 repository: https://github.com/HalFrgrd/evp
-version: "0.21.0"
+version: "0.22.0"
 tags:
 - category/terminal
 - type/cli
