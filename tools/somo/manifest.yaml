@@ -7,7 +7,7 @@ license:
   link: https://github.com/theopfr/somo/blob/master/LICENSE
 homepage: https://github.com/theopfr/somo
 repository: https://github.com/theopfr/somo
-version: "1.4.0"
+version: "1.4.1"
 tags:
 - category/terminal
 - lang/rust
