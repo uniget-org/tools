@@ -7,7 +7,7 @@ license:
   link: https://github.com/InCom-0/incplot/blob/main/LICENSE.txt
 homepage: https://github.com/InCom-0/incplot
 repository: https://github.com/InCom-0/incplot
-version: "1.0.3"
+version: "1.0.4"
 tags:
 - category/development
 - lang/c
