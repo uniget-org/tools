@@ -7,7 +7,7 @@ license:
   link: https://github.com/ufoscout/docker-compose-wait/blob/master/LICENSE
 homepage: https://github.com/ufoscout/docker-compose-wait
 repository: https://github.com/ufoscout/docker-compose-wait
-version: "2.12.1"
+version: "2.13.0"
 tags:
 - category/development
 - lang/rust
