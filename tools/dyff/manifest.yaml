@@ -6,7 +6,7 @@ license:
   link: https://github.com/homeport/dyff/blob/main/LICENSE
 homepage: https://github.com/homeport/dyff
 repository: https://github.com/homeport/dyff
-version: "1.13.0"
+version: "1.13.1"
 tags:
 - category/development
 - type/cli
