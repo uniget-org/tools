@@ -6,7 +6,7 @@ license:
   name: MIT License
 homepage: https://docs.projectdiscovery.io/tools/nuclei
 repository: https://github.com/projectdiscovery/nuclei
-version: "3.11.1"
+version: "3.12.0"
 tags:
 - category/security
 - lang/go
